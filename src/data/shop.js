@@ -16,7 +16,7 @@ export const shopConfig = {
   // true = pre-orders can be paid online (Paystack: M-Pesa or card). Needs the merch-checkout
   // Edge Function and PAYSTACK_SECRET_KEY. "Reserve, pay later on WhatsApp" stays as a backup
   // whenever whatsappNumber is set.
-  payOnline: true,
+  payOnline: false, // launched with WhatsApp reservations; switch on once Paystack approves the account
 };
 
 // The current merch drop, sold as pre-orders: people pay now (M-Pesa or card) or reserve and pay
@@ -29,8 +29,10 @@ export const drop = {
   pitch: 'The first Gymnazzium merch. Made only for the people who pre-order it, so this run is the founding edition.',
   howItWorks: [
     'Pick your size below.',
-    'Pay now with M-Pesa or card. Your piece is locked in.',
-    'When pre-orders close, we print exactly what was ordered.',
+    shopConfig.payOnline
+      ? 'Pay now with M-Pesa or card. Your piece is locked in.'
+      : 'Reserve it with your name and phone. We WhatsApp you to confirm, and you pay by M-Pesa to lock it in.',
+    'When pre-orders close, we print exactly what was paid for.',
     'Delivery in Nairobi, or countrywide by courier. We confirm the date with you on WhatsApp.',
   ],
   items: [

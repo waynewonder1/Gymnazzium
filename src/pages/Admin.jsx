@@ -30,6 +30,10 @@ function whatsappText(o) {
   if (o.status === 'pending_payment') {
     return `Hi ${o.customer_name}, this is Gymnazzium 👋 Your ${drop.name} pre-order (${o.reference}, ${formatPrice(o.total)}) wasn't paid yet, so it isn't reserved. Want to finish it? You can pay with M-Pesa or card here: ${window.location.origin}/shop`;
   }
+  if (o.status === 'new' && o.pay_method !== 'online') {
+    const what = (o.items ?? []).map((i) => `${i.qty} × ${i.name.replace(/ \(.*pre-order\)$/, '')}${i.size ? ` (${i.size})` : ''}`).join(', ');
+    return `Hi ${o.customer_name}, this is Gymnazzium 👋 Thanks for pre-ordering ${drop.name}! Your order ${o.reference}: ${what}. Total ${formatPrice(o.total)}, delivery to ${o.location}. I'll send you the M-Pesa details now: your piece is locked in once it's paid.`;
+  }
   return `Hi ${o.customer_name}, this is Gymnazzium about your order ${o.reference}.`;
 }
 
