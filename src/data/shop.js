@@ -37,6 +37,7 @@ export const drop = {
   ],
   items: [
     { id: 'drop01-tee', name: 'Gymnazzium training tee', price: 1200, mockup: 'tee', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Breathable training tee with the Gymnazzium logo on the chest. Built for sweat, good enough for the street.' },
+    { id: 'drop01-longsleeve', name: 'Gymnazzium long sleeve', price: 1400, mockup: 'longsleeve', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Long-sleeve training top for early runs and cold mornings. Fitted, breathable, logo on the chest.' },
     { id: 'drop01-vest', name: 'Gymnazzium training vest', price: 1000, mockup: 'vest', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Sleeveless training vest for heavy days and hot ones. Full range of motion, logo on the chest.' },
   ],
 };

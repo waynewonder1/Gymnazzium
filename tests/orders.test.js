@@ -74,7 +74,9 @@ describe('print list', () => {
 
   test('counts paid pieces per size, keeps reserved apart, skips unpaid and cancelled', async () => {
     const { printList } = await import('../src/lib/orders.js');
-    const [teeRow, vestRow] = printList(drop, orders);
+    const rows = printList(drop, orders);
+    const teeRow = rows.find((r) => r.id === 'drop01-tee');
+    const vestRow = rows.find((r) => r.id === 'drop01-vest');
     assert.equal(teeRow.paid.M, 3);
     assert.equal(teeRow.paid.L, 0, 'unpaid online checkout and cancelled order not printed');
     assert.equal(teeRow.reserved.S, 1);
@@ -88,6 +90,6 @@ describe('print list', () => {
     const csv = printListCsv(printList(drop, orders)).split('\n');
     assert.equal(csv[0], 'Item,Size,Paid,Reserved (not paid yet)');
     assert.ok(csv.includes(`"${tee.name}",M,3,0`));
-    assert.equal(csv.length, 1 + tee.sizes.length + vest.sizes.length);
+    assert.equal(csv.length, 1 + drop.items.reduce((n, i) => n + i.sizes.length, 0));
   });
 });

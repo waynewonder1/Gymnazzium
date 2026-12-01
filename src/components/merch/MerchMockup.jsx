@@ -1,12 +1,13 @@
-// Branded stand-in picture of the tee or vest, until there are real product photos.
+// Branded stand-in picture of the tee, long sleeve or vest, until there are real product photos.
 // To use a photo instead, add `image: '/shop/tee.jpg'` to the item in data/shop.js.
 const SHAPES = {
   tee: 'M78 40 L100 31 Q120 50 140 31 L162 40 L201 63 L186 100 L166 92 L166 206 Q120 213 74 206 L74 92 L54 100 L39 63 Z',
+  longsleeve: 'M78 40 L100 31 Q120 50 140 31 L162 40 L194 66 L214 150 L195 156 L178 96 L166 104 L166 206 Q120 213 74 206 L74 104 L62 96 L45 156 L26 150 L46 66 Z',
   vest: 'M86 32 Q95 33 97 42 Q103 72 120 74 Q137 72 143 42 Q145 33 154 32 L158 34 Q159 78 178 98 L178 206 Q120 213 62 206 L62 98 Q81 78 82 34 Z',
 };
 // Where the chest print sits on each garment (the logo is 1012 × 762).
-const LOGO = { tee: { x: 80, y: 66, w: 80 }, vest: { x: 86, y: 90, w: 68 } };
-const COLLAR = { tee: 'M100 31 Q120 50 140 31', vest: 'M97 42 Q103 72 120 74 Q137 72 143 42' };
+const LOGO = { tee: { x: 80, y: 66, w: 80 }, longsleeve: { x: 80, y: 66, w: 80 }, vest: { x: 86, y: 90, w: 68 } };
+const COLLAR = { tee: 'M100 31 Q120 50 140 31', longsleeve: 'M100 31 Q120 50 140 31', vest: 'M97 42 Q103 72 120 74 Q137 72 143 42' };
 
 function MerchMockup({ item }) {
   if (item.image) return <img className="merch-photo" src={item.image} alt={item.name} />;

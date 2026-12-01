@@ -48,7 +48,7 @@ function DropPreorder() {
   const payNow = async (e) => {
     e.preventDefault();
     // Nothing picked yet: take them to the sizes instead of only showing an error.
-    if (chosen.length === 0) return fail('Pick a size for the tee or vest first.', 'items');
+    if (chosen.length === 0) return fail('Pick a size for at least one piece first.', 'items');
     const err = problem(true);
     if (err) return fail(err);
     setState({ busy: 'pay', error: '', reserved: null });
