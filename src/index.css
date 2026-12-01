@@ -1326,25 +1326,44 @@ nav::after{ content:''; position:absolute; left:0; right:0; bottom:-1px; height:
 .badge:not(.locked){ border-color:rgba(var(--gold-rgb),0.5); background:linear-gradient(160deg, rgba(var(--gold-rgb),0.08), var(--bg-raise) 60%); }
 .section-label{ letter-spacing:3px; }
 
-/* Cinematic theme switch: the new theme bleeds across the page like ink from the ☀️/🌙 button. */
+/* Cinematic theme switch: a drop of ink lands on the ☀️/🌙 button, holds for a beat, then floods the page.
+   The old page sinks back out of focus while the new one pulls into focus. Soft second mask layer = feathered ink edge. */
 @property --ink-size{ syntax:'<length>'; inherits:false; initial-value:0px; }
+html.ink-switch::view-transition{ background:#050506; } /* black "cinema" backdrop behind the page as it pulls back */
+html.ink-switch::view-transition-group(root){ animation-duration:1.5s; }
 html.ink-switch::view-transition-old(root),
 html.ink-switch::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
-html.ink-switch::view-transition-old(root){ animation:ink-recede 1s cubic-bezier(.55,0,.2,1) both; }
+html.ink-switch::view-transition-old(root){ animation:ink-recede 1.5s cubic-bezier(.6,0,.2,1) both; }
 html.ink-switch::view-transition-new(root){
-  -webkit-mask-image:url('./assets/ink-blot.svg'); mask-image:url('./assets/ink-blot.svg');
+  -webkit-mask-image:url('./assets/ink-blot.svg'), url('./assets/ink-blot-soft.svg');
+  mask-image:url('./assets/ink-blot.svg'), url('./assets/ink-blot-soft.svg');
   -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-  -webkit-mask-size:var(--ink-size) var(--ink-size); mask-size:var(--ink-size) var(--ink-size);
-  -webkit-mask-position:calc(var(--ink-x) - var(--ink-size) / 2) calc(var(--ink-y) - var(--ink-size) / 2);
-  mask-position:calc(var(--ink-x) - var(--ink-size) / 2) calc(var(--ink-y) - var(--ink-size) / 2);
-  animation:ink-spread 1s cubic-bezier(.55,0,.2,1) both;
+  -webkit-mask-size:var(--ink-size) var(--ink-size), calc(var(--ink-size) * 1.07) calc(var(--ink-size) * 1.07);
+  mask-size:var(--ink-size) var(--ink-size), calc(var(--ink-size) * 1.07) calc(var(--ink-size) * 1.07);
+  -webkit-mask-position:calc(var(--ink-x) - var(--ink-size) / 2) calc(var(--ink-y) - var(--ink-size) / 2), calc(var(--ink-x) - var(--ink-size) * 0.535) calc(var(--ink-y) - var(--ink-size) * 0.535);
+  mask-position:calc(var(--ink-x) - var(--ink-size) / 2) calc(var(--ink-y) - var(--ink-size) / 2), calc(var(--ink-x) - var(--ink-size) * 0.535) calc(var(--ink-y) - var(--ink-size) * 0.535);
+  animation:ink-spread 1.5s linear both, ink-focus 1.5s cubic-bezier(.5,0,.15,1) both;
+  will-change:transform;
 }
+/* splat → a short ooze → the flood */
 @keyframes ink-spread{
-  0%{ --ink-size:0px; }
-  12%{ --ink-size:calc(var(--ink-end) * 0.06); }
+  0%{ --ink-size:0px; animation-timing-function:cubic-bezier(.15,.85,.3,1); }
+  16%{ --ink-size:calc(var(--ink-end) * 0.07); animation-timing-function:ease-in-out; }
+  30%{ --ink-size:calc(var(--ink-end) * 0.085); animation-timing-function:cubic-bezier(.65,0,.2,1); }
   100%{ --ink-size:var(--ink-end); }
 }
-/* the old page sinks back slightly as the ink takes over */
+/* the new page pulls into focus as it arrives */
+@keyframes ink-focus{
+  from{ transform:scale(1.04); filter:saturate(1.25); }
+  to{ transform:none; filter:none; }
+}
+/* the old page sinks back, darkens and blurs as the ink takes over */
 @keyframes ink-recede{
-  to{ transform:scale(0.96); filter:brightness(0.75) blur(1px); }
+  to{ transform:scale(0.93); filter:brightness(0.5); }
+}
+/* the sun/moon spins in with the new theme */
+html.ink-switch .theme-btn span{ animation:ink-icon 0.9s cubic-bezier(.3,1.5,.5,1) 0.15s both; }
+@keyframes ink-icon{
+  from{ transform:rotate(-200deg) scale(0.3); opacity:0; }
+  to{ transform:none; opacity:1; }
 }
