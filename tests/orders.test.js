@@ -93,3 +93,17 @@ describe('print list', () => {
     assert.equal(csv.length, 1 + drop.items.reduce((n, i) => n + i.sizes.length, 0));
   });
 });
+
+describe('share links for posts', () => {
+  test('each piece has a short link that finds it again', async () => {
+    const { findDropItem, itemLink, itemSlug } = await import('../src/lib/orders.js');
+    for (const item of drop.items) {
+      const link = itemLink('https://gymnazzium.vercel.app', item);
+      assert.match(link, /^https:\/\/gymnazzium\.vercel\.app\/shop\?item=[a-z0-9-]+$/);
+      assert.equal(findDropItem(drop, new URL(link).searchParams.get('item')), item);
+      assert.equal(findDropItem(drop, itemSlug(item).toUpperCase()), item, 'case does not matter');
+    }
+    assert.equal(findDropItem(drop, 'longsleeve')?.price, 1400);
+    for (const junk of [null, '', 'hoodie', '<script>']) assert.equal(findDropItem(drop, junk), null);
+  });
+});

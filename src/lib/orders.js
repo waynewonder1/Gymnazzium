@@ -73,3 +73,12 @@ export function printListCsv(rows) {
   for (const r of rows) for (const s of r.sizes) lines.push(`"${r.name}",${s},${r.paid[s]},${r.reserved[s]}`);
   return lines.join('\n');
 }
+
+// Short names for share links: /shop?item=longsleeve opens the shop at that piece.
+export const itemSlug = (item) => item.id.replace(/^drop\d+-/, '');
+export function findDropItem(drop, slug) {
+  const s = String(slug ?? '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  if (!s) return null;
+  return drop.items.find((i) => i.id === s || itemSlug(i) === s || i.mockup === s) ?? null;
+}
+export const itemLink = (origin, item) => `${origin}/shop?item=${itemSlug(item)}`;

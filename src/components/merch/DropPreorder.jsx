@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useMember } from '../../context/member';
 import { drop, dropOpen, formatPrice, shopConfig } from '../../data/shop';
 import { backendEnabled, supabase } from '../../lib/supabase';
-import { contactError, makeReference, priceDropOrder, timeLeft } from '../../lib/orders';
+import { contactError, findDropItem, makeReference, priceDropOrder, timeLeft } from '../../lib/orders';
 import MerchMockup from './MerchMockup';
 
 // Pre-order form for the current drop.
@@ -29,6 +29,18 @@ function DropPreorder() {
     const target = state.focus === 'items' ? itemsRef.current : errorRef.current;
     target?.scrollIntoView({ behavior: 'smooth', block: state.focus === 'items' ? 'start' : 'center' });
   }, [state.error, state.focus]);
+  // A link from a post (/shop?item=longsleeve) opens the page at that piece and lights it up.
+  const [spotlight, setSpotlight] = useState(() => findDropItem(drop, new URLSearchParams(window.location.search).get('item'))?.id ?? null);
+  useEffect(() => {
+    if (!spotlight) return;
+    const el = document.getElementById(`piece-${spotlight}`);
+    const scroll = setTimeout(() => el?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    const fade = setTimeout(() => setSpotlight(null), 3500);
+    return () => {
+      clearTimeout(scroll);
+      clearTimeout(fade);
+    };
+  }, [spotlight]);
   // Coming back from Paystack with the Back button can restore the page mid-"Opening checkout…".
   useEffect(() => {
     const reset = (e) => e.persisted && setState((s) => ({ ...s, busy: null }));
@@ -91,7 +103,7 @@ function DropPreorder() {
         {drop.items.map((item) => {
           const p = picks[item.id];
           return (
-            <article key={item.id} className={`drop-item${p.qty > 0 ? ' picked' : ''}`}>
+            <article key={item.id} id={`piece-${item.id}`} className={`drop-item${p.qty > 0 ? ' picked' : ''}${spotlight === item.id ? ' spotlight' : ''}`}>
               <MerchMockup item={item} />
               <div className="drop-item-body">
                 <div className="drop-item-head">

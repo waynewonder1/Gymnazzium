@@ -5,6 +5,8 @@ import { supabase } from '../lib/supabase';
 import { drop, formatPrice } from '../data/shop';
 import AdminNumbers from '../components/admin/AdminNumbers';
 import PrintList from '../components/admin/PrintList';
+import AddOrder from '../components/admin/AddOrder';
+import ShareLinks from '../components/admin/ShareLinks';
 
 const STATUSES = ['new', 'confirmed', 'paid', 'delivered', 'cancelled', 'pending_payment'];
 const STATUS_LABEL = { new: 'New', confirmed: 'Confirmed', paid: 'Paid', delivered: 'Delivered', cancelled: 'Cancelled', pending_payment: 'Unpaid (online)' };
@@ -155,7 +157,9 @@ function Dashboard() {
       <AdminNumbers />
 
       <h2 className="sub-title">Orders</h2>
+      <AddOrder onAdded={load} />
       <PrintList orders={orders} />
+      <ShareLinks />
       <div className="chips admin-filters">
         {filters.map(([key, label]) => (
           <button key={key} className={`chip ${filter === key ? 'active' : ''}`} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>

@@ -1447,3 +1447,22 @@ html.ink-switch .theme-btn span{ animation:ink-icon 0.9s cubic-bezier(.3,1.5,.5,
   from{ transform:rotate(-200deg) scale(0.3); opacity:0; }
   to{ transform:none; opacity:1; }
 }
+
+/* Merch: share links, add-order form (Admin) and the piece a post linked to (shop) */
+.add-order-open{ margin-bottom:16px; }
+.add-order{ display:flex; flex-direction:column; gap:12px; margin-bottom:16px; }
+.add-order h3{ margin:0; }
+.add-order label{ display:flex; flex-direction:column; gap:6px; font-size:0.8rem; color:var(--text-dim); font-weight:600; }
+.add-order input:not([type=checkbox]), .add-order select{ font:inherit; font-size:0.95rem; background:var(--bg); color:var(--text); border:1px solid rgba(var(--ink),0.14); border-radius:4px; padding:10px; width:100%; }
+.add-order-lines{ display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+.add-order-line{ display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:10px; align-items:end; width:100%; }
+@media (max-width:520px){ .add-order-line{ grid-template-columns:1fr 1fr; } .add-order-line label:first-child{ grid-column:1 / -1; } }
+.add-order-paid{ flex-direction:row !important; align-items:center; gap:10px !important; font-size:0.95rem !important; color:var(--text) !important; }
+.add-order-paid input{ width:20px; height:20px; accent-color:var(--accent); }
+.share-links{ margin-top:16px; }
+.share-links h3{ margin-top:0; }
+.share-links ul{ list-style:none; display:flex; flex-direction:column; gap:8px; margin:10px 0 0; padding:0; }
+.share-links li{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; background:var(--bg-raise); border-radius:8px; }
+.share-links li > span{ display:flex; flex-direction:column; min-width:0; }
+.share-url{ overflow-wrap:anywhere; }
+.drop-item.spotlight{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(var(--accent-rgb),0.35), 0 0 40px rgba(var(--accent-rgb),0.25); transition:box-shadow 0.6s ease, border-color 0.6s ease; }
