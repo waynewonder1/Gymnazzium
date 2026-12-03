@@ -46,9 +46,17 @@ const randomHex = (n: number) => Array.from(crypto.getRandomValues(new Uint8Arra
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return reply({ error: 'POST only' }, 405);
-  if (!SECRET) return reply({ error: 'Online payment is not set up yet. Please reserve and pay on WhatsApp.' }, 503);
-
   const body = await req.json().catch(() => ({}));
+
+  // Safety lock: with a TEST key (sk_test_…), online payment only works on a local copy or a
+  // Vercel preview, never on the live site, so real buyers never land on a test checkout.
+  // Putting the LIVE key in the secrets switches it on everywhere, with no code change.
+  const origin = req.headers.get('Origin') ?? '';
+  const testing = /^http:\/\/localhost:\d+$/.test(origin) || /^https:\/\/gymnazzium-[a-z0-9-]+\.vercel\.app$/.test(origin);
+  const ready = Boolean(SECRET) && (SECRET!.startsWith('sk_live_') || testing);
+  if (body.action === 'status') return reply({ ready, mode: SECRET?.startsWith('sk_live_') ? 'live' : SECRET ? 'test' : 'off' });
+  if (!ready) return reply({ error: 'Paying online opens soon. For now, reserve your piece below.', notReady: true }, 503);
+
   try {
     if (body.action === 'start') {
       if (!dropOpen()) return reply({ error: `Pre-orders for ${drop.name} are closed.` }, 400);

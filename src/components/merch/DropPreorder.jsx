@@ -42,6 +42,20 @@ function DropPreorder() {
       clearTimeout(fade);
     };
   }, [spotlight]);
+  // Pay online only once the payment server says real payments are on (live Paystack key).
+  // Until then (or if it can't be reached) the page offers reserving instead.
+  const [onlineReady, setOnlineReady] = useState(false);
+  useEffect(() => {
+    if (!shopConfig.payOnline || !backendEnabled) return;
+    let cancelled = false;
+    supabase.functions.invoke('merch-checkout', { action: 'status' })
+      .then(({ data }) => !cancelled && setOnlineReady(data?.ready === true))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const payOnline = shopConfig.payOnline && onlineReady;
   // Coming back from Paystack with the Back button can restore the page mid-"Opening checkout…".
   useEffect(() => {
     const reset = (e) => e.persisted && setState((s) => ({ ...s, busy: null }));
@@ -99,7 +113,7 @@ function DropPreorder() {
   }
 
   return (
-    <form className="drop-preorder" onSubmit={payNow} noValidate>
+    <form className="drop-preorder" onSubmit={payOnline ? payNow : (e) => { e.preventDefault(); reserve(); }} noValidate>
       <div className="drop-items" ref={itemsRef}>
         {drop.items.map((item) => {
           const p = picks[item.id];
@@ -140,7 +154,7 @@ function DropPreorder() {
           <div className="field-grid">
             <label>Your name<input required maxLength={120} autoComplete="name" value={form.name} onChange={update('name')} /></label>
             <label>Phone (WhatsApp)<input required type="tel" inputMode="tel" autoComplete="tel" maxLength={20} placeholder="07XX XXX XXX" value={form.phone} onChange={update('phone')} /></label>
-            {shopConfig.payOnline && (
+            {payOnline && (
               <label>Email (for your receipt)<input type="email" inputMode="email" autoComplete="email" maxLength={200} value={form.email} onChange={update('email')} /></label>
             )}
             <label className="drop-location">Delivery location<input required maxLength={200} placeholder="e.g. Kilimani, Nairobi" value={form.location} onChange={update('location')} /></label>
@@ -148,7 +162,7 @@ function DropPreorder() {
           {state.error && <p className="form-error drop-error" role="alert" ref={errorRef}>{state.error}</p>}
           <div className="drop-submit">
             <strong>{total > 0 ? formatPrice(total) : 'Pick a size above'}</strong>
-            {shopConfig.payOnline ? (
+            {payOnline ? (
               <button className="btn" disabled={Boolean(state.busy)}>
                 {state.busy === 'pay' ? 'Opening checkout…' : chosen.length === 0 ? 'Pick a size first' : 'Pay now: M-Pesa or card'}
               </button>
@@ -156,7 +170,7 @@ function DropPreorder() {
               <button type="button" className="btn" onClick={reserve} disabled={Boolean(state.busy)}>{state.busy === 'reserve' ? 'Reserving…' : 'Reserve my order'}</button>
             )}
           </div>
-          {shopConfig.payOnline && (
+          {payOnline && (
             <p className="muted small drop-alt">
               You pay on Paystack's secure page. Can't pay online?{' '}
               <button type="button" className="link-btn" onClick={reserve} disabled={Boolean(state.busy)}>
