@@ -4,6 +4,7 @@ import { intro, paths, bodyTypes, offers } from '../data/guide';
 import { drop, dropOpen, products, shopConfig } from '../data/shop';
 import DropTeaser from '../components/merch/DropTeaser';
 import DropHero from '../components/merch/DropHero';
+import DropReel from '../components/merch/DropReel';
 import { exercises } from '../data/workouts';
 import { bodyTypeLinks, offerLinks, pathLinks } from '../data/links';
 import { useMember } from '../context/member';
@@ -42,6 +43,11 @@ function Home() {
   return (
     <>
       <DropHero />
+      {dropOn && (
+        <section className="drop-reel-section" aria-label={`${drop.name} in motion`}>
+          <DropReel />
+        </section>
+      )}
       <div className={`hero${dropOn ? ' after-drop' : ''}`} id="home-start">
         <div className="blob"></div>
         <img className="hero-logo" src="/brand/gymnazzium-metal.webp" alt="Gymnazzium" width="1012" height="762" />

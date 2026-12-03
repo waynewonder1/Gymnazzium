@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { timeLeft } from '../lib/orders';
 import ProductCard from '../components/ProductCard';
 import DropPreorder from '../components/merch/DropPreorder';
+import DropReel from '../components/merch/DropReel';
 
 const filters = [
   { id: 'all', label: 'All' },
@@ -24,6 +25,7 @@ function Shop() {
         <div className="section-label">{drop.name} · {dropOpen() ? `Pre-orders close in ${left}` : 'Pre-orders closed'}</div>
         <h1 className="page-title">{drop.title}</h1>
         <p className="page-lead">{drop.pitch}</p>
+        <DropReel />
         <PaidOrder />
         <ol className="drop-steps">
           {drop.howItWorks.map((step, i) => (

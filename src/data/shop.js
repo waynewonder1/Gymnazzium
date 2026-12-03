@@ -41,11 +41,21 @@ export const drop = {
     video: '/merch/drop01-hero.mp4', poster: '/merch/drop01-hero-poster.jpg',
     wide: { video: '/merch/drop01-hero-wide.mp4', poster: '/merch/drop01-hero-wide-poster.jpg' },
   },
-  // photos: shown as a swipeable carousel on the shop (first one also wherever a single picture is needed).
+  // "Drop 01 in motion": short clips on the home page and the shop; each opens its piece.
+  reel: [
+    { src: '/merch/clip-longsleeve-turn.mp4', poster: '/merch/clip-longsleeve-turn.jpg', item: 'longsleeve', label: 'Long sleeve · the back print' },
+    { src: '/merch/clip-sleeveless-flex.mp4', poster: '/merch/clip-sleeveless-flex.jpg', item: 'sleeveless', label: 'Sleeveless · built to flex' },
+    { src: '/merch/clip-both-pieces.mp4', poster: '/merch/clip-both-pieces.jpg', item: 'longsleeve', label: 'Both pieces of Drop 01' },
+    { src: '/merch/clip-longsleeve-arms.mp4', poster: '/merch/clip-longsleeve-arms.jpg', item: 'longsleeve', label: 'Long sleeve · compression fit' },
+    { src: '/merch/clip-sleeveless-turn.mp4', poster: '/merch/clip-sleeveless-turn.jpg', item: 'sleeveless', label: 'Sleeveless · front to back' },
+  ],
+  // clip: a short video, the first slide of the piece's carousel. photos: the rest of the carousel
+  // (the first photo is also used wherever a single picture is needed).
   items: [
     {
       id: 'drop01-longsleeve', name: 'Gymnazzium long sleeve', price: 1400, mockup: 'longsleeve', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
       description: 'Compression long sleeve for heavy days and cold mornings. Big GYMNAZZIUM print on the back, small logo on the chest.',
+      clip: { src: '/merch/clip-longsleeve-turn.mp4', poster: '/merch/clip-longsleeve-turn.jpg', alt: 'Video: the long sleeve, front then back' },
       photos: [
         { src: '/merch/longsleeve-back.jpg', alt: 'Back of the long sleeve, worn: big GYMNAZZIUM print across the shoulders' },
         { src: '/merch/longsleeve-front.jpg', alt: 'Front of the long sleeve, worn' },
@@ -56,6 +66,7 @@ export const drop = {
     {
       id: 'drop01-sleeveless', name: 'Gymnazzium sleeveless top', price: 1000, mockup: 'vest', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
       description: 'Sleeveless compression top for hot sessions and full range of motion. Big GYMNAZZIUM print on the back, small logo on the chest.',
+      clip: { src: '/merch/clip-sleeveless-turn.mp4', poster: '/merch/clip-sleeveless-turn.jpg', alt: 'Video: the sleeveless top, front then back' },
       photos: [
         { src: '/merch/sleeveless-back.jpg', alt: 'Back of the sleeveless top, worn: big GYMNAZZIUM print' },
         { src: '/merch/sleeveless-front.jpg', alt: 'Front of the sleeveless top, worn' },
