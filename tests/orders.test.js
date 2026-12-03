@@ -4,8 +4,8 @@ import { drop } from '../src/data/shop.js';
 import { contactError, makeReference, priceDropOrder } from '../src/lib/orders.js';
 import { chargeToApply, paymentKind } from '../src/lib/premium.js';
 
-const tee = drop.items.find((i) => i.id === 'drop01-tee');
-const vest = drop.items.find((i) => i.id === 'drop01-vest');
+const tee = drop.items.find((i) => i.id === 'drop01-longsleeve');
+const vest = drop.items.find((i) => i.id === 'drop01-sleeveless');
 
 describe('pricing a pre-order on the server', () => {
   test('the total comes from the drop price list, not from the buyer', () => {
@@ -63,20 +63,20 @@ describe('routing a Paystack payment', () => {
 describe('print list', () => {
   const line = (id, size, qty) => ({ id, size, qty, name: 'x', price: 1 });
   const orders = [
-    { status: 'paid', items: [line('drop01-tee', 'M', 2), line('drop01-vest', 'L', 1)] },
-    { status: 'delivered', items: [line('drop01-tee', 'M', 1)] },
-    { status: 'new', items: [line('drop01-tee', 'S', 1)] },
-    { status: 'confirmed', items: [line('drop01-vest', 'XL', 2)] },
-    { status: 'pending_payment', items: [line('drop01-tee', 'L', 5)] },
-    { status: 'cancelled', items: [line('drop01-tee', 'L', 9)] },
+    { status: 'paid', items: [line('drop01-longsleeve', 'M', 2), line('drop01-sleeveless', 'L', 1)] },
+    { status: 'delivered', items: [line('drop01-longsleeve', 'M', 1)] },
+    { status: 'new', items: [line('drop01-longsleeve', 'S', 1)] },
+    { status: 'confirmed', items: [line('drop01-sleeveless', 'XL', 2)] },
+    { status: 'pending_payment', items: [line('drop01-longsleeve', 'L', 5)] },
+    { status: 'cancelled', items: [line('drop01-longsleeve', 'L', 9)] },
     { status: 'paid', items: [line('old-hoodie', 'M', 4)] },
   ];
 
   test('counts paid pieces per size, keeps reserved apart, skips unpaid and cancelled', async () => {
     const { printList } = await import('../src/lib/orders.js');
     const rows = printList(drop, orders);
-    const teeRow = rows.find((r) => r.id === 'drop01-tee');
-    const vestRow = rows.find((r) => r.id === 'drop01-vest');
+    const teeRow = rows.find((r) => r.id === 'drop01-longsleeve');
+    const vestRow = rows.find((r) => r.id === 'drop01-sleeveless');
     assert.equal(teeRow.paid.M, 3);
     assert.equal(teeRow.paid.L, 0, 'unpaid online checkout and cancelled order not printed');
     assert.equal(teeRow.reserved.S, 1);
@@ -105,5 +105,27 @@ describe('share links for posts', () => {
     }
     assert.equal(findDropItem(drop, 'longsleeve')?.price, 1400);
     for (const junk of [null, '', 'hoodie', '<script>']) assert.equal(findDropItem(drop, junk), null);
+  });
+});
+
+describe('Drop 01 line-up', () => {
+  test('long sleeve and sleeveless top, each with photos that exist', async () => {
+    const fs = await import('node:fs');
+    assert.deepEqual(drop.items.map((i) => [i.id, i.price]), [['drop01-longsleeve', 1400], ['drop01-sleeveless', 1000]]);
+    for (const item of drop.items) {
+      assert.ok(item.photos.length >= 2, item.id);
+      for (const p of item.photos) {
+        assert.ok(p.alt, `${p.src} needs alt text`);
+        assert.ok(fs.existsSync(`public${p.src}`), `missing ${p.src}`);
+      }
+    }
+    for (const f of [drop.hero.video, drop.hero.poster]) assert.ok(fs.existsSync(`public${f}`), `missing ${f}`);
+  });
+
+  test('old links still land on the right piece', async () => {
+    const { findDropItem } = await import('../src/lib/orders.js');
+    assert.equal(findDropItem(drop, 'vest')?.id, 'drop01-sleeveless');
+    assert.equal(findDropItem(drop, 'sleeveless')?.id, 'drop01-sleeveless');
+    assert.equal(findDropItem(drop, 'tee'), null);
   });
 });

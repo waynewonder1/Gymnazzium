@@ -4,6 +4,7 @@ import { drop, dropOpen, formatPrice, shopConfig } from '../../data/shop';
 import { backendEnabled, supabase } from '../../lib/supabase';
 import { contactError, findDropItem, makeReference, priceDropOrder, timeLeft } from '../../lib/orders';
 import MerchMockup from './MerchMockup';
+import MediaCarousel from './MediaCarousel';
 
 // Pre-order form for the current drop.
 // Main way: pay now with M-Pesa or card on Paystack (merch-checkout prices it on the server).
@@ -104,7 +105,7 @@ function DropPreorder() {
           const p = picks[item.id];
           return (
             <article key={item.id} id={`piece-${item.id}`} className={`drop-item${p.qty > 0 ? ' picked' : ''}${spotlight === item.id ? ' spotlight' : ''}`}>
-              <MerchMockup item={item} />
+              {item.photos?.length ? <MediaCarousel photos={item.photos} label={`${item.name} photos`} /> : <MerchMockup item={item} />}
               <div className="drop-item-body">
                 <div className="drop-item-head">
                   <h3>{item.name}</h3>

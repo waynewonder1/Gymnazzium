@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { intro, paths, bodyTypes, offers } from '../data/guide';
-import { products, shopConfig } from '../data/shop';
+import { drop, dropOpen, products, shopConfig } from '../data/shop';
 import DropTeaser from '../components/merch/DropTeaser';
+import DropHero from '../components/merch/DropHero';
 import { exercises } from '../data/workouts';
 import { bodyTypeLinks, offerLinks, pathLinks } from '../data/links';
 import { useMember } from '../context/member';
@@ -36,9 +37,12 @@ function Home() {
     carouselRef.current?.scrollBy({ left: direction * 300, behavior: 'smooth' });
   };
 
+  const dropOn = dropOpen() && Boolean(drop.hero);
+
   return (
     <>
-      <div className="hero">
+      <DropHero />
+      <div className={`hero${dropOn ? ' after-drop' : ''}`} id="home-start">
         <div className="blob"></div>
         <img className="hero-logo" src="/brand/gymnazzium-metal.webp" alt="Gymnazzium" width="1012" height="762" />
         <div className="hero-eyebrow">{intro.eyebrow}</div>
@@ -55,9 +59,12 @@ function Home() {
         )}
       </div>
 
-      <section id="drop" className="drop-section">
-        <DropTeaser />
-      </section>
+      {/* The drop has the opening video while it's on; the smaller teaser is only a fallback. */}
+      {!dropOn && (
+        <section id="drop" className="drop-section">
+          <DropTeaser />
+        </section>
+      )}
 
       <section id="how">
         <div className="section-label">How it works</div>

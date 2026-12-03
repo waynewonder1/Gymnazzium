@@ -16,7 +16,7 @@ function DropTeaser({ compact = false }) {
         <span className="drop-badge">🔥 {drop.name} · pre-orders open</span>
         <h2>{compact ? 'Rep the grind.' : 'The first Gymnazzium merch is here.'}</h2>
         <p className="muted">
-          A training tee, long sleeve and vest, from {formatPrice(from)}. Founding edition: made only for those who pre-order.
+          A compression long sleeve and sleeveless top, from {formatPrice(from)}. Founding edition: made only for those who pre-order.
           {' '}Closes in {timeLeft(drop.closes)}.
         </p>
         <Link to="/shop" className="btn">Reserve yours →</Link>

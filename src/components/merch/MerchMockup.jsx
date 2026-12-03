@@ -10,6 +10,7 @@ const LOGO = { tee: { x: 80, y: 66, w: 80 }, longsleeve: { x: 80, y: 66, w: 80 }
 const COLLAR = { tee: 'M100 31 Q120 50 140 31', longsleeve: 'M100 31 Q120 50 140 31', vest: 'M97 42 Q103 72 120 74 Q137 72 143 42' };
 
 function MerchMockup({ item }) {
+  if (item.photos?.length) return <img className="merch-photo" src={item.photos[0].src} alt={item.photos[0].alt} width="880" height="1100" loading="lazy" decoding="async" />;
   if (item.image) return <img className="merch-photo" src={item.image} alt={item.name} />;
   const shape = SHAPES[item.mockup] ?? SHAPES.tee;
   return (

@@ -16,7 +16,7 @@ export const shopConfig = {
   // true = pre-orders can be paid online (Paystack: M-Pesa or card). Needs the merch-checkout
   // Edge Function and PAYSTACK_SECRET_KEY. "Reserve, pay later on WhatsApp" stays as a backup
   // whenever whatsappNumber is set.
-  payOnline: true,
+  payOnline: false, // launched with WhatsApp reservations; switch on once Paystack approves the account
 };
 
 // The current merch drop, sold as pre-orders: people pay now (M-Pesa or card) or reserve and pay
@@ -29,13 +29,36 @@ export const drop = {
   pitch: 'The first Gymnazzium merch. Made only for the people who pre-order it, so this run is the founding edition.',
   howItWorks: [
     'Pick your size below.',
-    'Pay now with M-Pesa or card. Your piece is locked in.',
-    'When pre-orders close, we print exactly what was ordered.',
+    shopConfig.payOnline
+      ? 'Pay now with M-Pesa or card. Your piece is locked in.'
+      : 'Reserve it with your name and phone. We WhatsApp you to confirm, and you pay by M-Pesa to lock it in.',
+    'When pre-orders close, we print exactly what was paid for.',
     'Delivery in Nairobi, or countrywide by courier. We confirm the date with you on WhatsApp.',
   ],
+  // The opening video on the home page while pre-orders are open (muted loop; poster for people saving data).
+  hero: { video: '/merch/drop01-hero.mp4', poster: '/merch/drop01-hero-poster.jpg' },
+  // photos: shown as a swipeable carousel on the shop (first one also wherever a single picture is needed).
   items: [
-    { id: 'drop01-tee', name: 'Gymnazzium training tee', price: 1200, mockup: 'tee', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Breathable training tee with the Gymnazzium logo on the chest. Built for sweat, good enough for the street.' },
-    { id: 'drop01-vest', name: 'Gymnazzium training vest', price: 1000, mockup: 'vest', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Sleeveless training vest for heavy days and hot ones. Full range of motion, logo on the chest.' },
+    {
+      id: 'drop01-longsleeve', name: 'Gymnazzium long sleeve', price: 1400, mockup: 'longsleeve', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      description: 'Compression long sleeve for heavy days and cold mornings. Big GYMNAZZIUM print on the back, small logo on the chest.',
+      photos: [
+        { src: '/merch/longsleeve-back.jpg', alt: 'Back of the long sleeve, worn: big GYMNAZZIUM print across the shoulders' },
+        { src: '/merch/longsleeve-front.jpg', alt: 'Front of the long sleeve, worn' },
+        { src: '/merch/longsleeve-hanger.jpg', alt: 'The long sleeve on a hanger, back print showing' },
+        { src: '/merch/longsleeve-back-2.jpg', alt: 'Back of the long sleeve, arms up' },
+      ],
+    },
+    {
+      id: 'drop01-sleeveless', name: 'Gymnazzium sleeveless top', price: 1000, mockup: 'vest', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      description: 'Sleeveless compression top for hot sessions and full range of motion. Big GYMNAZZIUM print on the back, small logo on the chest.',
+      photos: [
+        { src: '/merch/sleeveless-back.jpg', alt: 'Back of the sleeveless top, worn: big GYMNAZZIUM print' },
+        { src: '/merch/sleeveless-front.jpg', alt: 'Front of the sleeveless top, worn' },
+        { src: '/merch/sleeveless-flat.jpg', alt: 'The sleeveless top laid flat, back print showing' },
+        { src: '/merch/sleeveless-back-2.jpg', alt: 'Back of the sleeveless top, hands on hips' },
+      ],
+    },
   ],
 };
 

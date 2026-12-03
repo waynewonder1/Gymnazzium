@@ -1466,3 +1466,82 @@ html.ink-switch .theme-btn span{ animation:ink-icon 0.9s cubic-bezier(.3,1.5,.5,
 .share-links li > span{ display:flex; flex-direction:column; min-width:0; }
 .share-url{ overflow-wrap:anywhere; }
 .drop-item.spotlight{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(var(--accent-rgb),0.35), 0 0 40px rgba(var(--accent-rgb),0.25); transition:box-shadow 0.6s ease, border-color 0.6s ease; }
+
+/* ---------- Drop hero: the opening of the home page while a drop is open ----------
+   Phones: the video fills the screen, the words sit on a dark fade at the bottom.
+   Bigger screens: words on the left, the video in a tall frame on the right.
+   Always dark (both themes), so it looks the same as the footage. */
+.drop-hero{ position:relative; min-height:100svh; padding:0; display:flex; align-items:flex-end; overflow:hidden; background:#050506; color:#E6E8EC; isolation:isolate; }
+.drop-hero-media{ position:absolute; inset:0; z-index:-1; }
+.drop-hero-media video, .drop-hero-media img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block; animation:dropHeroIn 1.6s cubic-bezier(.2,.7,.2,1) both; }
+.drop-hero-media::after{ content:''; position:absolute; inset:0; background:
+  linear-gradient(to top, #050506 6%, rgba(5,5,6,0.82) 34%, rgba(5,5,6,0.15) 62%, rgba(5,5,6,0.55) 100%),
+  radial-gradient(120% 70% at 50% 100%, rgba(242,31,51,0.22), transparent 60%); }
+@keyframes dropHeroIn{ from{ opacity:0; transform:scale(1.08); } to{ opacity:1; transform:none; } }
+.drop-hero-copy{ position:relative; width:100%; padding:110px 6% 44px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.drop-hero-copy > *{ opacity:0; animation:riseIn 0.8s ease forwards; }
+.drop-hero-copy > :nth-child(1){ animation-delay:0.35s; }
+.drop-hero-copy > :nth-child(2){ animation-delay:0.5s; }
+.drop-hero-copy > :nth-child(3){ animation-delay:0.7s; }
+.drop-hero-copy > :nth-child(4){ animation-delay:0.8s; }
+.drop-hero-copy > :nth-child(5){ animation-delay:0.95s; }
+.drop-hero .drop-badge{ background:rgba(217,174,91,0.16); color:#D9AE5B; backdrop-filter:blur(6px); }
+.drop-hero-title{ font-size:clamp(5rem, 26vw, 12rem); line-height:0.82; letter-spacing:1px; margin:4px 0 0; color:#E6E8EC; text-shadow:0 6px 40px rgba(0,0,0,0.6); }
+.drop-hero-title em{ font-style:normal; color:#F21F33; text-shadow:0 0 50px rgba(242,31,51,0.45); }
+.drop-hero-sub{ max-width:440px; color:rgba(230,232,236,0.82); line-height:1.55; font-size:1rem; margin:0; }
+.drop-hero-prices{ margin:0; font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#B9C0C7; }
+.drop-hero-actions{ display:flex; flex-direction:column; align-items:flex-start; gap:14px; width:100%; }
+.drop-hero .cta{ margin-top:8px; opacity:1; animation:none; background:#F21F33; color:#050506; box-shadow:0 12px 40px rgba(242,31,51,0.35); }
+.drop-hero-skip{ color:rgba(230,232,236,0.7); font-size:0.88rem; text-decoration:underline; text-underline-offset:3px; }
+.drop-hero-skip:hover{ color:#E6E8EC; }
+@media (max-width:899px){
+  /* the video fills the top of the screen and fades into the words, so the back print stays in view */
+  .drop-hero-media{ bottom:auto; height:70svh; }
+  .drop-hero-media video, .drop-hero-media img{ object-position:50% 38%; }
+  .drop-hero-media::after{ background:linear-gradient(to top, #050506 0%, rgba(5,5,6,0.6) 22%, rgba(5,5,6,0) 45%, rgba(5,5,6,0) 80%, rgba(5,5,6,0.6) 100%),
+    radial-gradient(120% 60% at 50% 100%, rgba(242,31,51,0.25), transparent 60%); }
+  .drop-hero-copy{ padding-top:0; gap:10px; }
+  .drop-hero .cta{ width:100%; text-align:center; }
+  .drop-hero-actions{ align-items:stretch; }
+  .drop-hero-skip{ text-align:center; }
+}
+@media (min-width:900px){
+  .drop-hero{ min-height:100vh; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 0.9fr); align-items:center; column-gap:5%; padding:100px 6% 60px;
+    background:radial-gradient(60% 70% at 78% 45%, rgba(242,31,51,0.16), transparent 70%), #050506; }
+  .drop-hero-media{ position:relative; inset:auto; z-index:0; grid-column:2; grid-row:1; justify-self:center; width:min(100%, 520px); aspect-ratio:0.72; max-height:80vh;
+    border-radius:16px; overflow:hidden; box-shadow:0 30px 90px rgba(0,0,0,0.65), 0 0 0 1px rgba(230,232,236,0.08), 0 0 80px rgba(242,31,51,0.18); }
+  .drop-hero-media::after{ background:linear-gradient(to top, rgba(5,5,6,0.55), transparent 35%); }
+  .drop-hero-copy{ grid-column:1; grid-row:1; padding:0; }
+  .drop-hero-title{ font-size:clamp(7rem, 13vw, 13rem); }
+  .drop-hero-actions{ flex-direction:row; align-items:center; gap:24px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .drop-hero-media video, .drop-hero-media img, .drop-hero-copy > *{ animation:none; opacity:1; }
+}
+/* the regular home intro follows the drop: no need to clear the top bar again */
+.hero.after-drop{ min-height:auto; height:auto; padding-top:90px; padding-bottom:90px; }
+
+/* ---------- Photo carousel (shop pieces) ---------- */
+.media-carousel{ position:relative; background:#0a0a0c; }
+.media-track{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; overscroll-behavior-x:contain; }
+.media-track::-webkit-scrollbar{ display:none; }
+.media-track:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.media-track img{ flex:0 0 100%; width:100%; aspect-ratio:4 / 5; height:auto; object-fit:cover; scroll-snap-align:center; scroll-snap-stop:always; display:block; }
+.media-dots{ position:absolute; left:0; right:0; bottom:4px; display:flex; justify-content:center; gap:0; pointer-events:none; }
+.media-dots button{ pointer-events:auto; position:relative; width:26px; height:26px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; transition:width 0.25s ease; }
+.media-dots button::after{ content:''; width:7px; height:7px; border-radius:999px; background:rgba(230,232,236,0.5); box-shadow:0 1px 4px rgba(0,0,0,0.5); transition:width 0.25s ease, background 0.25s ease; }
+.media-dots button.active{ width:34px; }
+.media-dots button.active::after{ width:22px; background:#E6E8EC; }
+.media-arrow{ position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:0; background:rgba(5,5,6,0.55); color:#E6E8EC; font-size:1.6rem; line-height:1; cursor:pointer; opacity:0; transition:opacity 0.2s ease; backdrop-filter:blur(4px); }
+.media-arrow.prev{ left:10px; } .media-arrow.next{ right:10px; }
+.media-arrow:disabled{ display:none; }
+.media-carousel:hover .media-arrow, .media-arrow:focus-visible{ opacity:1; }
+@media (hover:none){ .media-arrow{ display:none; } }
+.merch-photo{ aspect-ratio:4 / 5; }
+/* short phone screens: fewer words so the print stays visible */
+@media (max-width:899px) and (max-height:720px){
+  .drop-hero-sub{ display:none; }
+  .drop-hero-title{ font-size:clamp(3.8rem, 19vw, 5.5rem); }
+  .drop-hero .drop-badge{ font-size:0.65rem; letter-spacing:1px; }
+  .drop-hero-media{ height:66svh; }
+}

@@ -35,10 +35,30 @@ export const drop = {
     'When pre-orders close, we print exactly what was paid for.',
     'Delivery in Nairobi, or countrywide by courier. We confirm the date with you on WhatsApp.',
   ],
+  // The opening video on the home page while pre-orders are open (muted loop; poster for people saving data).
+  hero: { video: '/merch/drop01-hero.mp4', poster: '/merch/drop01-hero-poster.jpg' },
+  // photos: shown as a swipeable carousel on the shop (first one also wherever a single picture is needed).
   items: [
-    { id: 'drop01-tee', name: 'Gymnazzium training tee', price: 1200, mockup: 'tee', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Breathable training tee with the Gymnazzium logo on the chest. Built for sweat, good enough for the street.' },
-    { id: 'drop01-longsleeve', name: 'Gymnazzium long sleeve', price: 1400, mockup: 'longsleeve', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Long-sleeve training top for early runs and cold mornings. Fitted, breathable, logo on the chest.' },
-    { id: 'drop01-vest', name: 'Gymnazzium training vest', price: 1000, mockup: 'vest', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: 'Sleeveless training vest for heavy days and hot ones. Full range of motion, logo on the chest.' },
+    {
+      id: 'drop01-longsleeve', name: 'Gymnazzium long sleeve', price: 1400, mockup: 'longsleeve', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      description: 'Compression long sleeve for heavy days and cold mornings. Big GYMNAZZIUM print on the back, small logo on the chest.',
+      photos: [
+        { src: '/merch/longsleeve-back.jpg', alt: 'Back of the long sleeve, worn: big GYMNAZZIUM print across the shoulders' },
+        { src: '/merch/longsleeve-front.jpg', alt: 'Front of the long sleeve, worn' },
+        { src: '/merch/longsleeve-hanger.jpg', alt: 'The long sleeve on a hanger, back print showing' },
+        { src: '/merch/longsleeve-back-2.jpg', alt: 'Back of the long sleeve, arms up' },
+      ],
+    },
+    {
+      id: 'drop01-sleeveless', name: 'Gymnazzium sleeveless top', price: 1000, mockup: 'vest', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      description: 'Sleeveless compression top for hot sessions and full range of motion. Big GYMNAZZIUM print on the back, small logo on the chest.',
+      photos: [
+        { src: '/merch/sleeveless-back.jpg', alt: 'Back of the sleeveless top, worn: big GYMNAZZIUM print' },
+        { src: '/merch/sleeveless-front.jpg', alt: 'Front of the sleeveless top, worn' },
+        { src: '/merch/sleeveless-flat.jpg', alt: 'The sleeveless top laid flat, back print showing' },
+        { src: '/merch/sleeveless-back-2.jpg', alt: 'Back of the sleeveless top, hands on hips' },
+      ],
+    },
   ],
 };
 
