@@ -36,7 +36,11 @@ export const drop = {
     'Delivery in Nairobi, or countrywide by courier. We confirm the date with you on WhatsApp.',
   ],
   // The opening video on the home page while pre-orders are open (muted loop; poster for people saving data).
-  hero: { video: '/merch/drop01-hero.mp4', poster: '/merch/drop01-hero-poster.jpg' },
+  // wide: the landscape cut for computer screens.
+  hero: {
+    video: '/merch/drop01-hero.mp4', poster: '/merch/drop01-hero-poster.jpg',
+    wide: { video: '/merch/drop01-hero-wide.mp4', poster: '/merch/drop01-hero-wide-poster.jpg' },
+  },
   // photos: shown as a swipeable carousel on the shop (first one also wherever a single picture is needed).
   items: [
     {

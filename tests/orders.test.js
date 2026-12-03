@@ -119,7 +119,7 @@ describe('Drop 01 line-up', () => {
         assert.ok(fs.existsSync(`public${p.src}`), `missing ${p.src}`);
       }
     }
-    for (const f of [drop.hero.video, drop.hero.poster]) assert.ok(fs.existsSync(`public${f}`), `missing ${f}`);
+    for (const f of [drop.hero.video, drop.hero.poster, drop.hero.wide.video, drop.hero.wide.poster]) assert.ok(fs.existsSync(`public${f}`), `missing ${f}`);
   });
 
   test('old links still land on the right piece', async () => {
