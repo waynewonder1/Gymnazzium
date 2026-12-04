@@ -4,11 +4,11 @@ import { PostgrestClient } from '@supabase/postgrest-js';
 // Set these in a .env file (see .env.example). Without them the site still works,
 // saving everything in the browser only.
 // .trim(): tolerate stray spaces/line breaks pasted into hosting settings.
-const url = import.meta.env.VITE_SUPABASE_URL?.trim();
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+const url = import.meta.env?.VITE_SUPABASE_URL?.trim();
+const anonKey = import.meta.env?.VITE_SUPABASE_ANON_KEY?.trim();
 
-// A light client: only login (auth) and the database (rest). The app doesn't use realtime,
-// storage or Edge Function calls from the browser, and leaving them out (the full
+// A light client: only login (auth), the database (rest) and a thin file-storage wrapper. The app doesn't use realtime,
+// or the full storage client, and leaving them out (the full
 // @supabase/supabase-js bundles all of them) makes the first download much smaller on phones.
 // Same settings and the same saved-login key as supabase-js, so nobody gets logged out.
 function createLightClient(baseUrl, key) {
@@ -46,8 +46,15 @@ function createLightClient(baseUrl, key) {
       return { error: "Couldn't reach the server. Check your connection and try again." };
     }
   };
+  // File storage (private progress photos): a thin wrapper over the Storage REST API, sent with the
+  // member's login so the bucket's rules apply. path is relative to /storage/v1/.
+  const storage = {
+    request: (path, init) => authedFetch(new URL(`storage/v1/${path}`, base).href, init),
+    absolute: (relative) => new URL(`storage/v1${relative.startsWith('/') ? '' : '/'}${relative}`, base).href,
+  };
   return {
     auth,
+    storage,
     from: (table) => rest.from(table),
     rpc: (fn, args, options) => rest.rpc(fn, args, options),
     functions: { invoke },

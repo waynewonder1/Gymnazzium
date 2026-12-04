@@ -17,6 +17,7 @@ import { newBadges } from '../lib/challenges';
 import { getDay, toISO } from '../lib/plan';
 import { prFor } from '../lib/lifts';
 import { myCommunityProfile, publish, unpublish } from '../lib/social';
+import { deleteAllPhotos } from '../lib/photos';
 import { postsFromChange } from '../lib/feedPosts';
 
 const now = () => new Date().toISOString();
@@ -269,6 +270,7 @@ function MemberProvider({ children }) {
       await Promise.all([
         supabase.from('profiles').delete().eq('user_id', userId),
         supabase.from('progress').delete().eq('user_id', userId),
+        deleteAllPhotos(userId).catch(() => {}),
       ]);
     }
   };

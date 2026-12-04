@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { formatPrice } from '../data/shop';
 import { todayIndex, totalDays } from '../lib/plan';
 import { PREMIUM_OPEN, premiumStatus } from '../lib/premium';
+import { deleteAllPhotos } from '../lib/photos';
 import InviteButton from '../components/InviteButton';
 
 function Orders({ userId }) {
@@ -67,7 +68,7 @@ function ChangePassword() {
 }
 
 // Deletes the login and everything linked to it (see supabase/migrations/…_delete_account.sql).
-function DeleteAccount({ onDeleted }) {
+function DeleteAccount({ userId, onDeleted }) {
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState('');
   const [state, setState] = useState({ busy: false, error: '' });
@@ -75,6 +76,8 @@ function DeleteAccount({ onDeleted }) {
   const remove = async (e) => {
     e.preventDefault();
     setState({ busy: true, error: '' });
+    // Photos first: they live in file storage, which the database function can't clear.
+    await deleteAllPhotos(userId).catch(() => {});
     const { error } = await supabase.rpc('delete_my_account');
     if (error) return setState({ busy: false, error: `Couldn't delete your account: ${error.message}` });
     await onDeleted();
@@ -84,7 +87,7 @@ function DeleteAccount({ onDeleted }) {
     <div className="card flat danger-zone">
       <h3>Delete my account</h3>
       <p>
-        This permanently deletes your login, your plan, all your progress, badges, logged lifts and runs, your reminders and your leaderboard entry.
+        This permanently deletes your login, your plan, all your progress, badges, logged lifts and runs, progress photos, your reminders and your leaderboard entry.
         Shop orders you placed are kept for our records, but are no longer linked to you. This can't be undone.
       </p>
       {!open ? (
@@ -110,7 +113,7 @@ function Account() {
   if (!user) return <Navigate to="/login" replace state={{ next: '/account' }} />;
 
   const deletePlan = async () => {
-    if (!window.confirm('Delete your plan and all progress from your account? This cannot be undone.')) return;
+    if (!window.confirm('Delete your plan, all progress and your progress photos from your account? This cannot be undone.')) return;
     await clearPlan();
     navigate('/#register');
   };
@@ -172,7 +175,7 @@ function Account() {
         {profile && <button className="btn btn-ghost danger" onClick={deletePlan}>Delete my plan data</button>}
       </div>
 
-      <DeleteAccount onDeleted={accountDeleted} />
+      <DeleteAccount userId={user.id} onDeleted={accountDeleted} />
       <p className="muted small">How we handle your data: <Link to="/privacy">Privacy</Link>.</p>
     </section>
   );

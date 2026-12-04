@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import Overview from '../components/progress/Overview';
+import BodyTab from '../components/progress/BodyTab';
 import { useMember } from '../context/member';
 import { addDays, exerciseInfo, parseDate } from '../lib/plan';
 import { formatSets, history, prFor } from '../lib/lifts';
@@ -9,6 +11,8 @@ const fmtDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'n
 
 function Progress() {
   const { profile, progress, authReady, syncing } = useMember();
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab');
 
   if (!profile) {
     return (
@@ -23,6 +27,33 @@ function Progress() {
     );
   }
 
+  const tabs = [
+    ['overview', 'Overview'],
+    ['exercises', 'Exercises'],
+    ['body', 'Body & photos'],
+  ];
+  const active = tabs.some(([id]) => id === tab) ? tab : 'overview';
+
+  return (
+    <section className="page-top progress-page">
+      <div className="section-label">Progress</div>
+      <h1 className="page-title">Every rep counts.</h1>
+      <div className="progress-tabs" role="tablist" aria-label="Progress">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={active === id} className={active === id ? 'active' : ''} onClick={() => setParams(id === 'overview' ? {} : { tab: id }, { replace: true })}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {active === 'overview' && <Overview profile={profile} progress={progress} onTab={(id) => setParams({ tab: id }, { replace: true })} />}
+      {active === 'exercises' && <ExercisesTab profile={profile} progress={progress} />}
+      {active === 'body' && <BodyTab profile={profile} progress={progress} />}
+    </section>
+  );
+}
+
+// Charts for every exercise and run logged.
+function ExercisesTab({ profile, progress }) {
   const start = parseDate(profile.startDate);
   const lifts = Object.keys(progress.lifts ?? {})
     .map((id) => ({ id, name: exerciseInfo(profile, id).name, sessions: history(progress.lifts, id) }))
@@ -34,11 +65,8 @@ function Progress() {
   const runs = runHistory(progress.runs);
 
   return (
-    <section className="page-top progress-page">
-      <div className="section-label">Progress</div>
-      <h1 className="page-title">Every rep counts.</h1>
+    <div className="progress-panel">
       <p className="page-lead">Your logged lifts and runs over time. Log sets or a run on any exercise in <Link to="/plan#today">your plan</Link> and they show up here.</p>
-
       {runs.length > 0 && <RunProgress runs={runs} all={progress.runs} start={start} />}
       {runs.length > 0 && lifts.length > 0 && <h2 className="sub-title">Lifts</h2>}
 
@@ -99,7 +127,7 @@ function Progress() {
           </div>
         </>
       )}
-    </section>
+    </div>
   );
 }
 
