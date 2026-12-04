@@ -53,9 +53,9 @@ function Home() {
         <div className="blob"></div>
         <div className="hero-visual">
           {/* Real training photos from the exercise library, full-bleed behind the wordmark and fading
-              into the page like the drop banner; they cross-fade slowly (computers only). */}
+              into the page like the drop banner; they cross-fade slowly. */}
           <div className="hero-bg" aria-hidden="true">
-            {['preacherCurl-1', 'shoulderPress-1', 'tricepsPushdown-1'].map((name, i) => (
+            {['rearDeltFly-1', 'latPulldown-1', 'benchPress-1', 'inclineBench-1'].map((name, i) => (
               <img key={name} src={`/exercises/${name}.webp`} alt="" width="640" height="800" loading="lazy" decoding="async" style={{ '--i': i }} />
             ))}
           </div>

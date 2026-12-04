@@ -1116,9 +1116,8 @@
   .wordmark-zz{ height:1.62em; width:1em; object-fit:fill; margin:-0.3em 0.04em -0.32em 0.03em; }
   .wordmark-dot{ color:var(--brand-red); }
   :root[data-theme="light"] .wordmark-zz{ filter:invert(1); }
-  /* Phones: no photo in the hero (the drop video sits right above), just the wordmark on top. */
-  @media (max-width: 979px){ .hero-bg{ display:none; } .hero-visual{ display:contents; } }
-  @keyframes heroFade{ 0%{ opacity:0; transform:scale(1.04); } 6%{ opacity:1; } 33%{ opacity:1; } 40%{ opacity:0; transform:scale(1); } 100%{ opacity:0; } }
+
+  @keyframes heroFade{ 0%{ opacity:0; transform:scale(1.05); } 5%{ opacity:1; } 25%{ opacity:1; } 30%{ opacity:0; transform:scale(1); } 100%{ opacity:0; } }
   @media (prefers-reduced-motion: reduce){ .hero-bg img{ animation:none; } .hero-bg img:first-child{ opacity:1; } }
   .welcome-wordmark{ font-size:clamp(2rem, 9vw, 2.8rem); align-self:center; margin:14px 0 8px; }
   .hero-wordmark{ position:relative; font-size:clamp(2.6rem, 11vw, 4.6rem); margin:0 0 40px; opacity:0; animation:riseIn 0.9s ease forwards; }
@@ -1131,7 +1130,7 @@
     .hero-visual{ grid-column:2; grid-row:1 / span 6; align-self:stretch; display:grid; place-items:center; }
     .hero-bg{ position:absolute; top:0; right:0; bottom:0; width:60%; z-index:0; overflow:hidden; }
     .hero-bg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:0;
-      filter:contrast(1.12) saturate(0.85) brightness(0.78); animation:heroFade 18s ease-in-out infinite; animation-delay:calc(var(--i) * 6s); }
+      filter:contrast(1.12) saturate(0.85) brightness(0.78); animation:heroFade 24s ease-in-out infinite; animation-delay:calc(var(--i) * 6s); }
     .hero-bg::after{ content:''; position:absolute; inset:0; pointer-events:none;
       background:
         linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 22%, transparent 55%),
@@ -1717,3 +1716,21 @@ nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:norm
 .month-recap-stats span{ white-space:nowrap; }
 .month-recap-actions .btn{ padding:10px 16px; }
 .month-recap-stats span{ font-size:0.8rem; color:var(--text-dim); }
+
+/* Phones and tablets: the photos fill the top of the section, full width, with the wordmark on their
+   bottom edge, fading into the page below (same feel as the drop banner). */
+@media (max-width: 979px){
+  .hero{ padding-top:0; }
+  .hero > :not(.blob):not(.hero-visual){ position:relative; z-index:1; }
+  .hero-visual{ position:relative; width:100vw; margin-left:calc(50% - 50vw); height:min(62svh, 520px); display:flex; align-items:flex-end; justify-content:center; padding-bottom:64px; margin-bottom:0; }
+  .hero-bg{ position:absolute; inset:0; overflow:hidden; }
+  .hero-bg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:0;
+    filter:contrast(1.12) saturate(0.85) brightness(0.78); animation:heroFade 24s ease-in-out infinite; animation-delay:calc(var(--i) * 6s); }
+  .hero-bg::after{ content:''; position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 10%, transparent 30%),
+      linear-gradient(to bottom, rgba(5,5,6,0.55) 0%, transparent 25%), rgba(5,5,6,0.2); }
+  .hero-visual .hero-wordmark{ position:relative; z-index:1; margin:0; color:#F2F3F5; font-size:clamp(2.4rem, 11vw, 3.6rem); text-shadow:0 4px 30px rgba(0,0,0,0.75); }
+  .hero-visual .wordmark-zz, :root[data-theme="light"] .hero-visual .wordmark-zz{ filter:drop-shadow(0 4px 18px rgba(0,0,0,0.7)); }
+  :root[data-theme="light"] .hero-visual .hero-wordmark{ color:#F2F3F5; }
+}
+@media (prefers-reduced-motion: reduce){ .hero-bg img{ animation:none !important; } .hero-bg img:first-child{ opacity:1; } }
