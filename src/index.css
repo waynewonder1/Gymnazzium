@@ -45,8 +45,6 @@
   :root[data-theme="light"] :is(.slide, .product-art, .ex-media-frame, .share-preview){
     --text: #E6E8EC; --text-dim: #C3C6CD; --ink: 230,232,236; --bg-raise: #101013; color: var(--text);
   }
-  /* The white metal logos turn black on the light background. */
-  :root[data-theme="light"] :is(.hero-logo, .welcome-logo){ filter:invert(1) drop-shadow(0 0 24px rgba(242,31,51,0.25)); }
   :root[data-theme="light"] .card, :root[data-theme="light"] .exercise, :root[data-theme="light"] .day-card{ box-shadow:0 1px 2px rgba(5,5,6,0.04), 0 4px 16px rgba(5,5,6,0.05); }
   *{margin:0;padding:0;box-sizing:border-box;}
   /* Long words, emails and handles wrap instead of running off narrow phones. */
@@ -1109,19 +1107,15 @@
   body.guided-open .badge-toast{ top:auto; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
   .dose-target{ display:block; font-size:0.72rem; font-weight:600; color:var(--text-dim); text-align:right; }
 
-  /* ================= METAL LOGO (big places only; the top bar keeps the readable text) ================= */
+  /* ================= TEXT LOGO (the clean wordmark; the metal logo is kept for the merch) ================= */
   .hero{ height:auto; min-height:100vh; padding-top:110px; padding-bottom:60px; }
-  .hero-logo{ position:relative; width:min(460px, 100%); height:auto; margin-bottom:10px; filter:drop-shadow(0 0 30px rgba(242,31,51,0.25)); opacity:0; animation:riseIn 0.9s ease forwards; }
+  .welcome-wordmark span{ color:var(--brand-red); }
   .hero h1{ font-size:clamp(2.4rem, 6.5vw, 5rem); }
-  .welcome-logo{ width:min(260px, 70%); height:auto; align-self:center; margin-bottom:4px; }
-  /* Wide screens: wording on the left, the logo big on the right (phones keep the stacked layout). */
+  .welcome-wordmark{ font-family:'Anton',sans-serif; font-size:clamp(2rem, 9vw, 2.8rem); line-height:1; letter-spacing:2px; align-self:center; margin:6px 0 4px; }
   @media (min-width: 980px){
-    .hero{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); column-gap:4%; align-content:center; align-items:start; }
-    .hero > :not(.blob):not(.hero-logo){ grid-column:1; }
-    .hero-logo{ grid-column:2; grid-row:1 / span 5; align-self:center; justify-self:center; width:100%; max-width:760px; margin:0; }
+    .hero{ justify-content:center; }
     .hero h1{ font-size:clamp(3.8rem, 6.2vw, 7rem); }
     .hero p{ font-size:1.15rem; max-width:540px; }
-    .hero > .cta, .hero > .pillars{ justify-self:start; }
   }
 
   /* ================= COMMUNITY FEED ================= */
@@ -1219,7 +1213,6 @@
 }
 @media(max-width:600px) and (max-height:800px){
   .hero{ padding-top:84px; }
-  .hero-logo{ width:min(240px, 70%); }
   .hero .pillars{ display:none; }
 }
 
@@ -1556,4 +1549,5 @@ nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:norm
 .slide{ border-radius:16px; }
 .btn{ border-radius:12px; }
 .pillars span{ border-radius:999px; }
+.cta{ border-radius:12px; }
 .product{ border-radius:16px; }

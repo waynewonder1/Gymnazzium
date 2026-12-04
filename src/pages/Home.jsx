@@ -50,7 +50,6 @@ function Home() {
       )}
       <div className={`hero${dropOn ? ' after-drop' : ''}`} id="home-start">
         <div className="blob"></div>
-        <img className="hero-logo" src="/brand/gymnazzium-metal.webp" alt="Gymnazzium" width="1012" height="762" />
         <div className="hero-eyebrow">{intro.eyebrow}</div>
         <h1>Get in shape<br /><em>your way.</em></h1>
         <p>{intro.lead}</p>
