@@ -58,7 +58,7 @@ function Home() {
             {/* pos: where the person is in each photo, so the crop keeps them in the middle. */}
             {[
               ['rearDeltFly-1', '45% 58%'],
-              ['latPulldown-1', '50% 62%'],
+              ['latPulldown-2', '50% 88%'],
               ['benchPress-1', '62% 48%'],
               ['inclineBench-1', '64% 72%'],
             ].map(([name, pos], i) => (
