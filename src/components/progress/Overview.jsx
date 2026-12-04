@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { streak } from '../../lib/plan';
 import { monthGrid, records, thisWeek, weeklyCounts, workoutLog } from '../../lib/progressStats';
 import { formatTime } from '../../lib/runs';
+import { DisciplineCard } from '../plan/Discipline';
 
 const shortDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -30,6 +31,7 @@ function Overview({ profile, progress, onTab }) {
 
   return (
     <div className="progress-panel">
+      <DisciplineCard profile={profile} progress={progress} />
       <div className="stat-grid">
         <div className="stat">
           <span className="stat-label">This week</span>

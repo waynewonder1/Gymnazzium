@@ -1672,3 +1672,27 @@ nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:norm
   .progress-panel > .stat-grid .stat-value{ font-size:1.5rem; }
   .progress-panel > .stat-grid .stat-label{ font-size:0.62rem; letter-spacing:1px; }
 }
+
+/* ================= DISCIPLINE: level, weekly goal, welcome back, monthly recap ================= */
+.discipline{ background:var(--bg-raise); border:1px solid rgba(var(--ink),0.08); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+.discipline.compact{ margin:16px 0 4px; max-width:960px; }
+.discipline-level{ display:flex; align-items:center; gap:12px; }
+.discipline-level > div{ flex:1; display:flex; flex-direction:column; }
+.discipline-level strong{ font-family:'Anton',sans-serif; font-weight:400; font-size:1.35rem; letter-spacing:0.5px; text-transform:uppercase; }
+.discipline-icon{ font-size:1.9rem; }
+.discipline-weeks{ font-size:0.8rem; font-weight:700; padding:6px 10px; border-radius:999px; background:var(--accent-soft); color:var(--text); white-space:nowrap; }
+.discipline-bar{ height:8px; border-radius:999px; background:rgba(var(--ink),0.1); overflow:hidden; }
+.discipline-bar > div{ height:100%; border-radius:999px; background:linear-gradient(90deg, var(--accent), var(--gold)); }
+.welcome-back{ margin:16px 0 4px; max-width:960px; padding:16px 18px; border-radius:16px; border:1px solid rgba(var(--accent-rgb),0.4); background:var(--accent-soft); display:flex; flex-direction:column; gap:12px; }
+.welcome-back strong{ font-size:1.1rem; }
+.welcome-back p{ margin-top:6px; line-height:1.55; color:var(--text); }
+.welcome-back-actions, .month-recap-actions{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.month-recap{ margin:16px 0 4px; max-width:960px; padding:18px; border-radius:16px; background:linear-gradient(150deg, rgba(var(--accent-rgb),0.16), rgba(var(--gold-rgb),0.1)); border:1px solid rgba(var(--ink),0.08); display:flex; flex-direction:column; gap:12px; }
+.month-recap-head{ display:flex; justify-content:space-between; align-items:center; }
+.month-recap-stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(70px, 1fr)); gap:8px; }
+.month-recap-title{ font-size:1.1rem; }
+.month-recap-stats div{ background:var(--bg-raise); border-radius:12px; padding:10px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.month-recap-stats strong{ font-family:'Anton',sans-serif; font-weight:400; font-size:1.4rem; }
+.month-recap-stats span{ white-space:nowrap; }
+.month-recap-actions .btn{ padding:10px 16px; }
+.month-recap-stats span{ font-size:0.8rem; color:var(--text-dim); }

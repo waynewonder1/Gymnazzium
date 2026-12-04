@@ -5,6 +5,7 @@
 import { getDay, parseDate, streak, toISO, todayIndex, totalDays } from './plan.js';
 import { isLoggable, prFor } from './lifts.js';
 import { runTotals } from './runs.js';
+import { bestWeekStreak } from './discipline.js';
 
 export const monthKey = (date) => toISO(date).slice(0, 7);
 export const monthLabel = (key) => {
@@ -94,6 +95,8 @@ export const MILESTONES = [
   { id: 'workouts-100', icon: '👑', title: '100 workouts', how: 'Finish 100 workouts.', test: (t) => t.workouts >= 100 },
   { id: 'streak-7', icon: '🔥', title: '7 in a row', how: 'Reach a streak of 7 workouts.', test: (t) => t.streak >= 7 },
   { id: 'streak-30', icon: '☄️', title: '30 in a row', how: 'Reach a streak of 30 workouts.', test: (t) => t.streak >= 30 },
+  { id: 'weeks-4', icon: '🗓️', title: '4 strong weeks', how: 'Hit your weekly goal 4 weeks in a row.', test: (t) => t.weeks >= 4 },
+  { id: 'weeks-12', icon: '💎', title: '12 strong weeks', how: 'Hit your weekly goal 12 weeks in a row.', test: (t) => t.weeks >= 12 },
   { id: 'first-pr', icon: '🏆', title: 'First PR', how: 'Beat one of your own bests.', test: (t) => t.prs >= 1 },
   { id: 'prs-10', icon: '🥇', title: '10 PRs', how: 'Hit 10 personal records.', test: (t) => t.prs >= 10 },
   { id: 'first-run', icon: '🏃', title: 'First run', how: 'Log your first run.', test: (t) => t.runs.count >= 1 },
@@ -106,7 +109,7 @@ function totals(profile, progress) {
   for (const [id, byDay] of Object.entries(progress.lifts ?? {})) {
     for (const index of Object.keys(byDay)) if (prFor(progress.lifts, id, Number(index))) prs++;
   }
-  return { workouts: Object.keys(progress.done).length, streak: streak(profile, progress.done), prs, runs: runTotals(progress.runs) };
+  return { workouts: Object.keys(progress.done).length, streak: streak(profile, progress.done), weeks: bestWeekStreak(profile, progress), prs, runs: runTotals(progress.runs) };
 }
 
 // Badges this progress qualifies for that haven't been awarded yet.
