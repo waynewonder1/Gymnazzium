@@ -87,6 +87,9 @@ export const exerciseMeta = {
   lSit: { muscles: ['Abs', 'Triceps'], equipment: 'Two sturdy chairs', level: 3 },
   jumpSquat: { muscles: ['Legs', 'Cardio'], equipment: 'None', level: 1 },
   highKnees: { muscles: ['Cardio', 'Legs'], equipment: 'None', level: 1 },
+  marchInPlace: { muscles: ['Cardio', 'Legs'], equipment: 'None', level: 1 },
+  briskWalk: { muscles: ['Cardio', 'Legs'], equipment: 'None', level: 1 },
+  walkIntervals: { muscles: ['Cardio', 'Legs'], equipment: 'None', level: 1 },
   longRun: { muscles: ['Cardio', 'Legs'], equipment: 'Running shoes', level: 1 },
 
   // Home split

@@ -5,6 +5,7 @@ import { challenges } from '../data/coaching';
 import { RUN_GOAL, gymStyleFor, gymStyleOptions, gymStyles, recommendedGymStyle, runLevels } from '../data/workouts';
 import { useMember } from '../context/member';
 import { emptyProgress } from '../lib/storage';
+import { applyPersona, personas } from '../data/personas';
 import { toISO, todayIndex, totalDays } from '../lib/plan';
 
 const levels = [
@@ -17,6 +18,7 @@ const levels = [
 // today) and can be changed later under "Edit my details", which adds a "More details" screen.
 const STEPS = [
   { key: 'about', title: 'About you' },
+  { key: 'who', title: 'You' },
   { key: 'goals', title: 'Level & goals' },
   { key: 'how', title: 'How you train' },
   { key: 'days', title: 'Training days' },
@@ -40,6 +42,7 @@ const emptyProfile = () => ({
   challenges: [],
   challengesNote: '',
   gymStyle: '', // '' = the recommended split for the training days
+  persona: '', // "Which sounds most like you?" (data/personas.js); '' = none of these
 });
 
 // Gym only: which split to follow, from the ones that fit the training days.
@@ -213,6 +216,30 @@ function Registration() {
             </select>
           </label>
         </div>
+      </fieldset>
+      )}
+
+      {at === 'who' && (
+      <fieldset>
+        <legend>Which sounds most like you?</legend>
+        <p className="muted small form-hint">Optional. Your plan adjusts to it, and you can change it later.</p>
+        <div className="levels personas">
+          {personas.map((p) => (
+            <label key={p.id} className={`level ${profile.persona === p.id ? 'active' : ''}`}>
+              <input type="radio" name="persona" value={p.id} checked={profile.persona === p.id} onChange={() => setProfile(applyPersona(profile, p.id))} />
+              <strong><span aria-hidden="true">{p.icon}</span> {p.label}</strong>
+              <span>{p.hint}</span>
+            </label>
+          ))}
+          <label className={`level ${!profile.persona ? 'active' : ''}`}>
+            <input type="radio" name="persona" value="" checked={!profile.persona} onChange={() => setProfile({ ...profile, persona: '' })} />
+            <strong><span aria-hidden="true">🙂</span> None of these</strong>
+            <span>I just want to get fitter.</span>
+          </label>
+        </div>
+        {Number(profile.age) >= 50 && profile.persona !== 'over50' && (
+          <p className="muted small form-hint">Tip: “50 or older” swaps jumping moves for joint-friendly ones.</p>
+        )}
       </fieldset>
       )}
 

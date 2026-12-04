@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ACCENTS, MODES, currentAccent, currentMode, followPhone, inkChange, resolvedTheme, setAccent, setMode } from '../lib/theme';
+import { ACCENTS, MODES, bigText, currentAccent, currentMode, followPhone, inkChange, resolvedTheme, setAccent, setBigText, setMode } from '../lib/theme';
 
 // Appearance button in the top bar: opens a small panel to pick light / dark / match my phone
 // and an accent colour, like Chrome's themes. Every change spreads from the tap like ink.
@@ -8,6 +8,7 @@ function ThemeToggle() {
   const [open, setOpen] = useState(false);
   const [mode, setModeState] = useState(currentMode);
   const [accent, setAccentState] = useState(currentAccent);
+  const [big, setBig] = useState(bigText);
   const [, rerender] = useState(0);
   const box = useRef(null);
 
@@ -66,6 +67,10 @@ function ThemeToggle() {
               <button key={a.id} type="button" role="radio" aria-checked={accent === a.id} aria-label={a.label} title={a.label} className={accent === a.id ? 'active' : ''} style={{ '--swatch': a.swatch }} onClick={(e) => pickAccent(a.id, e)} />
             ))}
           </div>
+          <label className="appearance-switch">
+            <input type="checkbox" checked={big} onChange={(e) => { setBigText(e.target.checked); setBig(e.target.checked); }} />
+            <span>Bigger text</span>
+          </label>
           <p className="appearance-note muted small">Saved on this device. The Gymnazzium logo stays red.</p>
         </div>
       )}

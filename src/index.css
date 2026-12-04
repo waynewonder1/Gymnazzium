@@ -1161,6 +1161,42 @@
   /* Checkerboard behind the sticker, so you can see it's see-through. */
   .share-preview.sticker{ background:repeating-conic-gradient(#2a312d 0% 25%, #1b211e 0% 50%) 50% / 24px 24px; }
 
+  /* ================= FEEDBACK REPLIES ================= */
+  .feedback-reply{ border-top:1px solid rgba(var(--ink),0.06); padding-top:8px; display:flex; flex-direction:column; gap:6px; }
+  .feedback-reply-form{ display:flex; flex-direction:column; gap:8px; }
+  .feedback-reply-form textarea{ font:inherit; font-size:0.9rem; background:var(--bg-raise); color:var(--text); border:1px solid rgba(var(--ink),0.15); border-radius:6px; padding:10px; resize:vertical; }
+  .feedback-reply-note{ border-top:1px solid rgba(var(--ink),0.06); padding-top:8px; }
+  .team-reply-banner{ position:relative; z-index:5; display:block; max-width:960px; margin:96px 6% -60px; padding:12px 16px; text-align:left; font:inherit; color:var(--text); cursor:pointer; border-radius:8px; background:rgba(var(--gold-rgb),0.12); border:1px solid rgba(var(--gold-rgb),0.45); }
+  .team-reply-banner strong{ color:var(--warn); margin-left:6px; }
+  .team-reply-item{ display:flex; flex-direction:column; gap:6px; background:var(--bg); border-radius:8px; padding:12px; }
+  .team-reply-text{ white-space:pre-wrap; line-height:1.55; }
+
+/* ---------- SPLITS, HOW-TO, PLAN WALKTHROUGH ---------- */
+.rec-tag{ margin-left:8px; font-size:0.62rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; background:var(--accent-soft); color:var(--accent); vertical-align:middle; }
+.split-choice{ margin-top:20px; }
+.split-choice .levels{ grid-template-columns:1fr; margin-top:8px; }
+.split-picker{ max-width:960px; margin-bottom:20px; padding:14px 20px; border:1px solid rgba(var(--ink),0.12); border-radius:8px; }
+.split-picker summary{ display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer; list-style:none; }
+.split-picker summary::-webkit-details-marker{ display:none; }
+.split-picker summary .link-btn{ flex-shrink:0; }
+.split-picker .levels{ grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); margin:14px 0 10px; }
+button.level{ display:flex; flex-direction:column; gap:4px; text-align:left; font:inherit; color:var(--text-dim); font-size:0.85rem; background:none; cursor:pointer; border:1px solid rgba(var(--ink),0.12); border-radius:6px; padding:14px; }
+button.level:hover{ border-color:rgba(var(--ink),0.3); }
+.howto-btn{ align-self:flex-start; margin-top:4px; font:inherit; font-size:0.8rem; font-weight:700; padding:4px 14px; min-height:40px; border-radius:999px; border:1px solid rgba(var(--ink),0.18); background:transparent; color:var(--text); cursor:pointer; }
+.howto-btn:hover{ border-color:var(--accent); color:var(--accent); }
+.guided .howto-btn{ align-self:center; margin:0 auto 12px; display:block; }
+.howto-dialog .ex-tags{ margin:0; padding:0; }
+.howto-dialog .ex-media.compact{ margin:4px auto 4px; }
+.chip.chip-guide{ border-color:var(--accent); color:var(--text); font-weight:600; }
+.plan-guide .progress-bar{ margin:4px 0 6px; }
+.plan-guide h3{ margin-top:6px; }
+
+/* ---------- "Can't make it to the gym?" home swap ---------- */
+.home-swap{ display:block; width:100%; text-align:left; margin:0 0 14px; padding:12px 14px; font:inherit; font-size:0.88rem; color:var(--text-dim); background:none; border:1px dashed rgba(var(--ink),0.22); border-radius:8px; cursor:pointer; }
+.home-swap strong{ color:var(--text); }
+button.home-swap:hover{ border-color:var(--accent); }
+.home-swap.on{ display:flex; flex-direction:column; gap:6px; cursor:default; border-style:solid; border-color:var(--steel); background:rgba(var(--steel-rgb),0.08); color:var(--text); }
+
 /* ---------- Bottom tab bar (phones, members with a plan) ---------- */
 .tab-bar{ display:none; }
 @media(max-width:980px){
@@ -1543,6 +1579,10 @@ html.ink-switch .theme-btn span{ animation:ink-icon 0.9s cubic-bezier(.3,1.5,.5,
 }
 .appearance-colours button.active{ box-shadow:0 0 0 2px var(--text); }
 .appearance-note{ margin-top:2px; }
+.appearance-switch{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; border:1px solid rgba(var(--ink),0.1); cursor:pointer; font-size:0.92rem; margin-top:4px; }
+.appearance-switch input{ width:20px; height:20px; }
+/* Bigger text: everything sized in rem grows with it. */
+html[data-text="large"]{ font-size:112.5%; }
 /* The top bar is a <nav>: keep its link styles off the panel's buttons. */
 nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:normal; }
 
@@ -1556,3 +1596,13 @@ nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:norm
 .pillars span{ border-radius:999px; }
 .cta{ border-radius:12px; }
 .product{ border-radius:16px; }
+
+/* ================= "WHICH SOUNDS MOST LIKE YOU?" ================= */
+.levels.personas{ grid-template-columns:repeat(2, 1fr); }
+@media(max-width:600px){ .levels.personas{ grid-template-columns:1fr; } }
+.persona-note{ background:var(--bg-raise); border:1px solid rgba(var(--ink),0.08); border-left:4px solid var(--accent); border-radius:14px; padding:16px 18px; margin:18px 0; display:flex; flex-direction:column; gap:10px; }
+.persona-note-head{ display:flex; align-items:center; gap:12px; }
+.persona-note-head > div{ flex:1; display:flex; flex-direction:column; }
+.persona-note-head strong{ font-size:1.05rem; }
+.persona-note-icon{ font-size:1.6rem; }
+.persona-note ul{ padding-left:20px; display:flex; flex-direction:column; gap:4px; color:var(--text-dim); font-size:0.92rem; line-height:1.5; }

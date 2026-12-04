@@ -2,6 +2,7 @@
 // Everything is computed from the profile, so the same profile always gives the same plan.
 import { RUN_GOAL, exercises, gymSplit, gymStyleFor, gymStyles, gymWeek, homeNotes, homeSwap, homeSplit, homeWeek, pathSplits, runLevels, runRules, sessions } from '../data/workouts.js';
 import { challenges, milestones, missions, weeklyMission } from '../data/coaching.js';
+import { GENTLE_SWAPS, GENTLE_TITLES } from '../data/personas.js';
 
 export const TIMELINE_DAYS = { '1 month': 28, '3 months': 84, '6 months': 182, '1 year+': 364 };
 
@@ -401,7 +402,7 @@ export function homeVersion(profile, day) {
   if (!session) return null;
   const { index, date, week, phase, mission, obstacle } = day;
   const home = bodyweightSession(profile, { index, date, week, phase, mission, obstacle }, session, day.sessionKey);
-  return { ...home, title: `${session.title} at home`, atHome: true, gymTitle: day.title };
+  return adapt(profile, { ...home, title: `${session.title} at home`, atHome: true, gymTitle: day.title });
 }
 
 function restDay(profile, base) {
@@ -518,7 +519,7 @@ export function routineTemplate(profile, source) {
   return { days, customExercises: { ...(profile.routine?.customExercises ?? {}) } };
 }
 
-export function getDay(profile, index) {
+function buildDay(profile, index) {
   const offsets = SCHEDULE_OFFSETS[profile.schedule] ?? [0, 2, 4];
   const week = Math.floor(index / 7);
   const dow = index % 7;
@@ -562,6 +563,30 @@ export function getDay(profile, index) {
     cooldown: '5 min cool-down: walk it off and stretch what you trained.',
     minutes: 10 + items.length * 5,
   };
+}
+
+// "Which sounds most like you?" adjustments to a finished day. 50 or older: jumping and running
+// moves become joint-friendly ones, and the warm-up is longer. A member's own routine is left as built.
+function adapt(profile, day) {
+  if (profile.persona !== 'over50' || usesRoutine(profile) || day.type !== 'train' || !day.items) return day;
+  const used = new Set(day.items.map((it) => it.id));
+  const items = day.items.flatMap((it) => {
+    const options = GENTLE_SWAPS[it.id];
+    if (!options) return [it];
+    used.delete(it.id);
+    const to = options.find((id) => !used.has(id) && exercises[id]);
+    if (!to) return []; // every gentle option is already in this workout: leave the jumping move out
+    used.add(to);
+    const ex = exercises[to];
+    const group = ['Run', 'Speed'].includes(it.group) ? 'Walk' : it.group;
+    return [{ ...it, id: to, name: ex.name, cue: ex.cue, group, ...prescribe(ex, day.phase, profile.level) }];
+  });
+  const warmup = 'Warm up for 8–10 minutes: march on the spot, roll your shoulders, circle your hips and ankles, then one easy round of the first exercise.';
+  return { ...day, ...GENTLE_TITLES[day.sessionKey], items, warmup, gentle: true };
+}
+
+export function getDay(profile, index) {
+  return adapt(profile, buildDay(profile, index));
 }
 
 // Streak = consecutive completed training days, counting back from today.

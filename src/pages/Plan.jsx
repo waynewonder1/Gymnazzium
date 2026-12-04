@@ -18,6 +18,7 @@ import PlanGuide from '../components/plan/PlanGuide';
 import SavePlan from '../components/plan/SavePlan';
 import { guideSeen } from '../lib/planGuide';
 import SplitPicker from '../components/plan/SplitPicker';
+import PersonaNote from '../components/plan/PersonaNote';
 
 function Plan() {
   const { profile, authReady, syncing } = useMember();
@@ -275,6 +276,8 @@ function PlanView({ profile }) {
           <div className="stat"><span className="stat-label">Workouts done</span><strong className="stat-value">{sessionsDone} / {sessionsSoFar}</strong><span className="stat-note">So far</span></div>
           <div className="stat"><span className="stat-label">{phase.label}</span><strong className="stat-value">{phase.value}</strong><span className="stat-note">{phase.note}</span></div>
         </div>
+
+        <PersonaNote profile={profile} />
 
         {usesRoutine(profile) ? (
           <p className="banner routine-banner">

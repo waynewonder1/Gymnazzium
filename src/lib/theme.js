@@ -82,6 +82,15 @@ export function followPhone(onUpdate = () => {}) {
   return () => query.removeEventListener?.('change', onChange);
 }
 
+// Bigger text (for anyone who finds the normal size small): scales every size on the page.
+const TEXT_KEY = 'gymnazzium-text'; // 'large' | missing = normal
+export const bigText = () => read(TEXT_KEY) === 'large';
+export function setBigText(on) {
+  write(TEXT_KEY, on ? 'large' : null);
+  if (on) document.documentElement.dataset.text = 'large';
+  else delete document.documentElement.dataset.text;
+}
+
 // Cinematic change: the new look spreads over the page like a drop of ink, starting from
 // where you tapped. Falls back to an instant change on browsers without View Transitions,
 // and for people who ask for less motion.

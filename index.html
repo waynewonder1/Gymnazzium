@@ -20,6 +20,9 @@
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F6F7F9');
         }
         if (/^(blue|green|purple|pink|gold)$/.test(accent || '')) document.documentElement.dataset.accent = accent;
+        try {
+          if (localStorage.getItem('gymnazzium-text') === 'large') document.documentElement.dataset.text = 'large';
+        } catch (e) {}
       })();
     </script>
 
