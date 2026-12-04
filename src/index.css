@@ -1129,7 +1129,8 @@
     .hero > :not(.blob):not(.hero-visual){ position:relative; z-index:1; }
     .hero-visual{ grid-column:2; grid-row:1 / span 6; align-self:stretch; display:grid; place-items:center; }
     .hero-bg{ position:absolute; top:0; right:0; bottom:0; width:50%; z-index:0; overflow:hidden; }
-    .hero-bg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--pos, center 30%); opacity:0;
+    .hero-bg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--pos, center 30%); translate:0 var(--lift, 0%); opacity:0;
+    -webkit-mask-image:linear-gradient(to bottom, #000 78%, transparent); mask-image:linear-gradient(to bottom, #000 78%, transparent);
       filter:contrast(1.12) saturate(0.85) brightness(0.78); animation:heroFade 24s ease-in-out infinite; animation-delay:calc(var(--i) * 6s); }
     .hero-bg::after{ content:''; position:absolute; inset:0; pointer-events:none;
       background:
@@ -1724,7 +1725,8 @@ nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:norm
   .hero > :not(.blob):not(.hero-visual){ position:relative; z-index:1; }
   .hero-visual{ position:relative; width:100vw; margin-left:calc(50% - 50vw); height:min(62svh, 520px); display:flex; align-items:flex-end; justify-content:center; padding-bottom:64px; margin-bottom:0; }
   .hero-bg{ position:absolute; inset:0; overflow:hidden; }
-  .hero-bg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--pos, center 30%); opacity:0;
+  .hero-bg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--pos, center 30%); translate:0 var(--lift, 0%); opacity:0;
+    -webkit-mask-image:linear-gradient(to bottom, #000 78%, transparent); mask-image:linear-gradient(to bottom, #000 78%, transparent);
     filter:contrast(1.12) saturate(0.85) brightness(0.78); animation:heroFade 24s ease-in-out infinite; animation-delay:calc(var(--i) * 6s); }
   .hero-bg::after{ content:''; position:absolute; inset:0; pointer-events:none;
     background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 10%, transparent 30%),
