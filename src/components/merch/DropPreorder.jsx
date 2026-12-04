@@ -123,7 +123,7 @@ function DropPreorder() {
               <div className="drop-item-body">
                 <div className="drop-item-head">
                   <h3>{item.name}</h3>
-                  <strong className="drop-price">{formatPrice(item.price)}</strong>
+                  {drop.orders && <strong className="drop-price">{formatPrice(item.price)}</strong>}
                 </div>
                 <p className="muted small">{item.description}</p>
                 {open && (

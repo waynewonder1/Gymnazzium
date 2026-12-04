@@ -61,7 +61,8 @@ function DropHero() {
           {drop.name}<em>{drop.orders ? 'is here.' : 'is coming.'}</em>
         </h2>
         <p className="drop-hero-sub">The first Gymnazzium compression gear: a long sleeve and a sleeveless top with the big print on the back. {drop.orders ? 'Made only for those who pre-order.' : 'Pre-orders open soon.'}</p>
-        <p className="drop-hero-meta">{prices.join(' · ')}{drop.orders && <> · <span className="nowrap">Closes in {timeLeft(drop.closes)}</span></>}</p>
+        {/* Prices show once pre-orders open (not while it's "coming soon"). */}
+        {drop.orders && <p className="drop-hero-meta">{prices.join(' · ')} · <span className="nowrap">Closes in {timeLeft(drop.closes)}</span></p>}
         <div className="drop-hero-actions">
           <Link to="/shop" className="drop-hero-btn primary">{drop.orders ? 'Pre-order now' : 'See the drop'}</Link>
           <a href="#home-start" className="drop-hero-btn ghost">Build my free plan</a>
