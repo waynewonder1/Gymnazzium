@@ -69,7 +69,7 @@
     border-bottom:1px solid rgba(var(--ink),0.06);
   }
   .logo{font-family:'Anton',sans-serif; font-size:1.4rem; letter-spacing:1px;}
-  .logo span{color:var(--brand-red);}
+  .logo{ color:var(--text); }
   nav a{color:var(--text-dim); text-decoration:none; margin-left:28px; font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;}
 
   /* ---------- HERO ---------- */
@@ -1109,9 +1109,14 @@
 
   /* ================= TEXT LOGO (the clean wordmark; the metal logo is kept for the merch) ================= */
   .hero{ height:auto; min-height:100vh; padding-top:110px; padding-bottom:60px; }
-  .welcome-wordmark span{ color:var(--brand-red); }
   .hero h1{ font-size:clamp(2.4rem, 6.5vw, 5rem); }
-  .welcome-wordmark{ font-family:'Anton',sans-serif; font-size:clamp(2rem, 9vw, 2.8rem); line-height:1; letter-spacing:2px; align-self:center; margin:6px 0 4px; }
+  /* Wordmark: clean letters + the spiky ZZ (an image sized to the letters; spikes poke out above and below). */
+  .wordmark{ display:inline-flex; align-items:center; font-family:'Anton',sans-serif; line-height:1; letter-spacing:0.06em; white-space:nowrap; }
+  .wordmark-zz{ height:1.62em; width:auto; margin:-0.3em 0.02em -0.32em 0.01em; }
+  .wordmark-dot{ color:var(--brand-red); }
+  :root[data-theme="light"] .wordmark-zz{ filter:invert(1); }
+  .welcome-wordmark{ font-size:clamp(2rem, 9vw, 2.8rem); align-self:center; margin:14px 0 8px; }
+  .hero-wordmark{ position:relative; font-size:clamp(2.6rem, 11vw, 4.6rem); margin:0 0 40px; opacity:0; animation:riseIn 0.9s ease forwards; }
   @media (min-width: 980px){
     .hero{ justify-content:center; }
     .hero h1{ font-size:clamp(3.8rem, 6.2vw, 7rem); }

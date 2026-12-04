@@ -2,7 +2,7 @@
 // To change what the site says, edit this file — the components just render it.
 
 export const intro = {
-  eyebrow: 'Gymnazzium · Your fitness guide',
+  eyebrow: 'Your fitness guide',
   lead:
     "Most people want to get fit but don't know how to start. This guide will help you get into shape and clarify what you want.",
   pillars: ['Discipline', 'Consistency', 'Commitment'],

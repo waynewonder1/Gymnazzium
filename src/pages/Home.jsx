@@ -12,6 +12,7 @@ import Registration from '../components/Registration';
 import ProductCard from '../components/ProductCard';
 import CountUp from '../components/CountUp';
 import InstallHelp from '../components/InstallHelp';
+import Wordmark from '../components/Wordmark';
 import { isStandalone } from '../lib/install';
 
 const steps = [
@@ -50,6 +51,7 @@ function Home() {
       )}
       <div className={`hero${dropOn ? ' after-drop' : ''}`} id="home-start">
         <div className="blob"></div>
+        <Wordmark className="hero-wordmark" />
         <div className="hero-eyebrow">{intro.eyebrow}</div>
         <h1>Get in shape<br /><em>your way.</em></h1>
         <p>{intro.lead}</p>

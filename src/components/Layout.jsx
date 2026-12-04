@@ -14,6 +14,7 @@ import Feedback from './Feedback';
 import TeamReply from './TeamReply';
 import Welcome from './Welcome';
 import ThemeToggle from './ThemeToggle';
+import Wordmark from './Wordmark';
 import TabBar from './TabBar';
 import { PREMIUM_OPEN } from '../lib/premium';
 import { openFeedback } from '../lib/feedbackEvent';
@@ -83,7 +84,7 @@ function Layout() {
   return (
     <>
       <nav className={menuOpen ? 'menu-open' : ''}>
-        <Link to="/" className="logo" onClick={closeMenu}>GYMNAZZIUM<span>.</span></Link>
+        <Link to="/" className="logo" onClick={closeMenu}><Wordmark /></Link>
         <div className="nav-links" id="site-menu">
           <Link to="/#paths" onClick={closeMenu}>Paths</Link>
           <NavLink to="/exercises" onClick={closeMenu}>Exercises</NavLink>
@@ -150,7 +151,7 @@ function Layout() {
       <footer>
         <div className="footer-grid">
           <div>
-            <div className="logo">GYMNAZZIUM<span>.</span></div>
+            <div className="logo"><Wordmark /></div>
             <p>Discipline · Consistency · Commitment</p>
           </div>
           <div>

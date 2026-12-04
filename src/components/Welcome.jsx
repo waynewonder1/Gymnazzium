@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import Wordmark from './Wordmark';
 import { useMember } from '../context/member';
 
 const SEEN_KEY = 'gymnazzium-welcomed';
@@ -51,7 +52,7 @@ function Welcome() {
   return (
     <dialog ref={dialog} className="welcome-dialog" aria-labelledby="welcome-title" onClose={markSeen}>
       <div className="welcome-body">
-        <div className="welcome-wordmark" aria-hidden="true">GYMNAZZIUM<span>.</span></div>
+        <Wordmark className="welcome-wordmark" />
         <div className="section-label">Welcome to Gymnazzium</div>
         <h2 id="welcome-title">Your free personal training plan.</h2>
         <ol className="welcome-steps">
