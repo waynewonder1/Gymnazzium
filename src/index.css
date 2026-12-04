@@ -1113,17 +1113,23 @@
   /* Wordmark: clean letters + the spiky ZZ (an image sized to the letters; spikes poke out above and below). */
   .wordmark{ display:inline-flex; align-items:center; font-family:'Anton',sans-serif; line-height:1; letter-spacing:0.06em; white-space:nowrap; }
   /* Stretched a little wider than the cut-out so the ZZ holds its own next to the bold letters. */
-  .wordmark-zz{ height:1.62em; width:0.8em; object-fit:fill; margin:-0.3em 0.03em -0.32em 0.02em; }
+  .wordmark-zz{ height:1.62em; width:1em; object-fit:fill; margin:-0.3em 0.04em -0.32em 0.03em; }
   .wordmark-dot{ color:var(--brand-red); }
   :root[data-theme="light"] .wordmark-zz{ filter:invert(1); }
+  /* Phones: no photos in the hero (the drop video sits right above), just the wordmark on top. */
+  @media (max-width: 979px){ .hero-photos{ display:none; } .hero-visual{ display:contents; } }
   .welcome-wordmark{ font-size:clamp(2rem, 9vw, 2.8rem); align-self:center; margin:14px 0 8px; }
   .hero-wordmark{ position:relative; font-size:clamp(2.6rem, 11vw, 4.6rem); margin:0 0 40px; opacity:0; animation:riseIn 0.9s ease forwards; }
   @media (min-width: 980px){
     /* Wording on the left, the wordmark big on the right (phones keep it at the top). */
     .hero{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:4%; align-content:center; align-items:start; }
-    .hero > :not(.blob):not(.hero-wordmark){ grid-column:1; }
+    .hero > :not(.blob):not(.hero-visual){ grid-column:1; }
     .hero > .cta, .hero > .pillars{ justify-self:start; }
-    .hero-wordmark{ grid-column:2; grid-row:1 / span 6; align-self:center; justify-self:center; margin:0; font-size:clamp(3.4rem, 6.6vw, 7.5rem); }
+    .hero-visual{ grid-column:2; grid-row:1 / span 6; align-self:center; display:flex; flex-direction:column; align-items:center; gap:26px; }
+    .hero-photos{ display:grid; grid-template-columns:1.15fr 1fr; gap:16px; width:100%; max-width:560px; align-items:start; }
+    .hero-photo{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,0.35); opacity:0; animation:riseIn 0.9s ease forwards; }
+    .hero-photo.side{ margin-top:48px; animation-delay:0.15s; }
+    .hero-visual .hero-wordmark{ margin:0; font-size:clamp(2.6rem, 4.4vw, 4.8rem); }
     .hero h1{ font-size:clamp(3.8rem, 6.2vw, 7rem); }
     .hero p{ font-size:1.15rem; max-width:540px; }
   }

@@ -51,7 +51,14 @@ function Home() {
       )}
       <div className={`hero${dropOn ? ' after-drop' : ''}`} id="home-start">
         <div className="blob"></div>
-        <Wordmark className="hero-wordmark" />
+        <div className="hero-visual">
+          {/* Real training photos from the exercise library (computers only; phones have the drop video above). */}
+          <div className="hero-photos" aria-hidden="true">
+            <img className="hero-photo main" src="/exercises/preacherCurl-1.webp" alt="" width="640" height="800" loading="lazy" decoding="async" />
+            <img className="hero-photo side" src="/exercises/tricepsPushdown-1.webp" alt="" width="640" height="800" loading="lazy" decoding="async" />
+          </div>
+          <Wordmark className="hero-wordmark" />
+        </div>
         <div className="hero-eyebrow">{intro.eyebrow}</div>
         <h1>Get in shape<br /><em>your way.</em></h1>
         <p>{intro.lead}</p>
