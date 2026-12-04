@@ -11,7 +11,7 @@ function DropReel({ heading = true }) {
       {heading && (
         <div className="drop-reel-head">
           <span className="section-label">{drop.name} in motion</span>
-          <Link to="/shop" className="drop-reel-all">Pre-order →</Link>
+          <Link to="/shop" className="drop-reel-all">{drop.orders ? 'Pre-order →' : 'See the drop →'}</Link>
         </div>
       )}
       <div className="drop-reel-track">

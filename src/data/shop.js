@@ -27,6 +27,9 @@ export const shopConfig = {
 export const drop = {
   name: 'Drop 01',
   title: 'The founding drop.',
+  // false = "coming soon": the drop's video, photos and clips show, but there's no order form yet.
+  // true = pre-orders open. (Set the real `closes` date when you open them.)
+  orders: false,
   closes: '2026-12-20T23:59:00+03:00', // pre-orders close (Nairobi time). PLACEHOLDER: set the real date
   pitch: 'The first Gymnazzium merch. Made only for the people who pre-order it, so this run is the founding edition.',
   howItWorks: [
@@ -77,7 +80,10 @@ export const drop = {
   ],
 };
 
+// The drop is on show (home page, shop, plan) until `closes`.
 export const dropOpen = (now = new Date()) => now < new Date(drop.closes);
+// People can order (only when `orders` is switched on).
+export const ordersOpen = (now = new Date()) => drop.orders && dropOpen(now);
 
 export const products = [
   // ---------- Equipment ----------

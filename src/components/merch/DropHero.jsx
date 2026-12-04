@@ -56,14 +56,14 @@ function DropHero() {
         )}
       </div>
       <div className="drop-hero-copy">
-        <p className="drop-hero-eyebrow"><span className="wide-only">Gymnazzium · </span>{drop.name} · Pre-orders open</p>
+        <p className="drop-hero-eyebrow"><span className="wide-only">Gymnazzium · </span>{drop.name} · {drop.orders ? 'Pre-orders open' : 'Coming soon'}</p>
         <h2 id="drop-hero-title" className="drop-hero-title">
-          {drop.name}<em>is here.</em>
+          {drop.name}<em>{drop.orders ? 'is here.' : 'is coming.'}</em>
         </h2>
-        <p className="drop-hero-sub">The first Gymnazzium compression gear: a long sleeve and a sleeveless top with the big print on the back. Made only for those who pre-order.</p>
-        <p className="drop-hero-meta">{prices.join(' · ')} · <span className="nowrap">Closes in {timeLeft(drop.closes)}</span></p>
+        <p className="drop-hero-sub">The first Gymnazzium compression gear: a long sleeve and a sleeveless top with the big print on the back. {drop.orders ? 'Made only for those who pre-order.' : 'Pre-orders open soon.'}</p>
+        <p className="drop-hero-meta">{prices.join(' · ')}{drop.orders && <> · <span className="nowrap">Closes in {timeLeft(drop.closes)}</span></>}</p>
         <div className="drop-hero-actions">
-          <Link to="/shop" className="drop-hero-btn primary">Pre-order now</Link>
+          <Link to="/shop" className="drop-hero-btn primary">{drop.orders ? 'Pre-order now' : 'See the drop'}</Link>
           <a href="#home-start" className="drop-hero-btn ghost">Build my free plan</a>
         </div>
       </div>

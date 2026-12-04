@@ -13,13 +13,13 @@ function DropTeaser({ compact = false }) {
         {drop.items.map((item) => <MerchMockup key={item.id} item={item} />)}
       </div>
       <div className="drop-teaser-copy">
-        <span className="drop-badge">🔥 {drop.name} · pre-orders open</span>
+        <span className="drop-badge">🔥 {drop.name} · {drop.orders ? 'pre-orders open' : 'coming soon'}</span>
         <h2>{compact ? 'Rep the grind.' : 'The first Gymnazzium merch is here.'}</h2>
         <p className="muted">
           A compression long sleeve and sleeveless top, from {formatPrice(from)}. Founding edition: made only for those who pre-order.
-          {' '}Closes in {timeLeft(drop.closes)}.
+          {drop.orders ? ` Closes in ${timeLeft(drop.closes)}.` : ' Pre-orders open soon.'}
         </p>
-        <Link to="/shop" className="btn">Reserve yours →</Link>
+        <Link to="/shop" className="btn">{drop.orders ? 'Reserve yours →' : 'See the drop →'}</Link>
       </div>
     </div>
   );

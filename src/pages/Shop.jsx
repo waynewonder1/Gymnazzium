@@ -22,16 +22,18 @@ function Shop() {
   return (
     <>
       <section className="page-top drop-page">
-        <div className="section-label">{drop.name} · {dropOpen() ? `Pre-orders close in ${left}` : 'Pre-orders closed'}</div>
+        <div className="section-label">{drop.name} · {!dropOpen() ? 'Pre-orders closed' : drop.orders ? `Pre-orders close in ${left}` : 'Coming soon'}</div>
         <h1 className="page-title">{drop.title}</h1>
         <p className="page-lead">{drop.pitch}</p>
         <DropReel />
         <PaidOrder />
-        <ol className="drop-steps">
-          {drop.howItWorks.map((step, i) => (
-            <li key={step}><span>{i + 1}</span>{step}</li>
-          ))}
-        </ol>
+        {drop.orders && (
+          <ol className="drop-steps">
+            {drop.howItWorks.map((step, i) => (
+              <li key={step}><span>{i + 1}</span>{step}</li>
+            ))}
+          </ol>
+        )}
         <DropPreorder />
       </section>
 

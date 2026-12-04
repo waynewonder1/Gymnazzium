@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import Overview from '../components/progress/Overview';
 import BodyTab from '../components/progress/BodyTab';
+import { FEATURES } from '../lib/features';
 import { useMember } from '../context/member';
 import { addDays, exerciseInfo, parseDate } from '../lib/plan';
 import { formatSets, history, prFor } from '../lib/lifts';
@@ -33,6 +34,17 @@ function Progress() {
     ['body', 'Body & photos'],
   ];
   const active = tabs.some(([id]) => id === tab) ? tab : 'overview';
+
+  // Not switched on yet: the classic page, just the lift and run charts.
+  if (!FEATURES.newProgress) {
+    return (
+      <section className="page-top progress-page">
+        <div className="section-label">Progress</div>
+        <h1 className="page-title">Every rep counts.</h1>
+        <ExercisesTab profile={profile} progress={progress} />
+      </section>
+    );
+  }
 
   return (
     <section className="page-top progress-page">

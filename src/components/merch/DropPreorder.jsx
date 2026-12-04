@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMember } from '../../context/member';
-import { drop, dropOpen, formatPrice, shopConfig } from '../../data/shop';
+import { drop, dropOpen, formatPrice, ordersOpen, shopConfig } from '../../data/shop';
 import { backendEnabled, supabase } from '../../lib/supabase';
 import { contactError, findDropItem, makeReference, priceDropOrder, timeLeft } from '../../lib/orders';
 import MerchMockup from './MerchMockup';
@@ -15,7 +15,7 @@ function DropPreorder() {
   const [form, setForm] = useState({ name: profile?.name ?? '', phone: '', location: '', email: user?.email ?? '' });
   const [state, setState] = useState({ busy: null, error: '', reserved: null });
 
-  const open = dropOpen();
+  const open = ordersOpen();
   const chosen = drop.items.filter((i) => picks[i.id].qty > 0).map((i) => ({ id: i.id, size: picks[i.id].size, qty: picks[i.id].qty }));
   const priced = priceDropOrder(drop, chosen);
   const total = priced.total ?? drop.items.reduce((sum, i) => sum + i.price * picks[i.id].qty, 0);
@@ -179,6 +179,11 @@ function DropPreorder() {
             </p>
           )}
           <p className="muted small">Pre-orders close in {timeLeft(drop.closes)}.</p>
+        </div>
+      ) : dropOpen() ? (
+        <div className="card flat drop-form drop-soon">
+          <h3>{drop.name} is coming soon 🔥</h3>
+          <p className="muted">Pre-orders open soon. Follow <strong>@wonderrrr</strong> on TikTok and Instagram to hear the moment they do.</p>
         </div>
       ) : (
         <div className="card flat drop-form">
