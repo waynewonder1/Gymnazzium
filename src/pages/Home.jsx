@@ -55,8 +55,14 @@ function Home() {
           {/* Real training photos from the exercise library, full-bleed behind the wordmark and fading
               into the page like the drop banner; they cross-fade slowly. */}
           <div className="hero-bg" aria-hidden="true">
-            {['rearDeltFly-1', 'latPulldown-1', 'benchPress-1', 'inclineBench-1'].map((name, i) => (
-              <img key={name} src={`/exercises/${name}.webp`} alt="" width="640" height="800" loading="lazy" decoding="async" style={{ '--i': i }} />
+            {/* pos: where the person is in each photo, so the crop keeps them in the middle. */}
+            {[
+              ['rearDeltFly-1', '45% 58%'],
+              ['latPulldown-1', '50% 62%'],
+              ['benchPress-1', '62% 48%'],
+              ['inclineBench-1', '64% 72%'],
+            ].map(([name, pos], i) => (
+              <img key={name} src={`/exercises/${name}.webp`} alt="" width="640" height="800" loading="lazy" decoding="async" style={{ '--i': i, '--pos': pos }} />
             ))}
           </div>
           <Wordmark className="hero-wordmark" />
