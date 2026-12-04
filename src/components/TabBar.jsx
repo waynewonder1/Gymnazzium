@@ -5,7 +5,6 @@ const TABS = [
   { to: '/plan', icon: '🏠', label: 'Today' },
   { to: '/exercises', icon: '💪', label: 'Exercises' },
   { to: '/progress', icon: '📈', label: 'Progress' },
-  { to: '/coach', icon: '🧠', label: 'Coach' },
 ];
 
 function TabBar({ onMore, menuOpen }) {

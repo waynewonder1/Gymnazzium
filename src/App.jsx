@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import './index.css';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -16,7 +16,6 @@ const RoutineEditor = lazy(() => import('./pages/RoutineEditor'));
 const Progress = lazy(() => import('./pages/Progress'));
 const Challenges = lazy(() => import('./pages/Challenges'));
 const Feed = lazy(() => import('./pages/Feed'));
-const Coach = lazy(() => import('./pages/Coach'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Premium = lazy(() => import('./pages/Premium'));
@@ -31,7 +30,7 @@ function App() {
         <Route path="progress" element={<Progress />} />
         <Route path="challenges" element={<Challenges />} />
         <Route path="feed" element={<Feed />} />
-        <Route path="coach" element={<Coach />} />
+        <Route path="coach" element={<Navigate to="/plan" replace />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="shop" element={<Shop />} />
         <Route path="exercises" element={<Exercises />} />

@@ -25,7 +25,6 @@ const PAGE_TITLES = {
   '/progress': 'My progress',
   '/challenges': 'Challenges',
   '/feed': 'Feed',
-  '/coach': 'Coach',
   '/privacy': 'Privacy',
   '/shop': 'Merch',
   '/exercises': 'Exercise library',
@@ -34,7 +33,7 @@ const PAGE_TITLES = {
   '/admin': 'Admin',
 };
 
-// Browser-tab title for each page, e.g. "Coach · Gymnazzium". Guide pages (/paths/…, /body-types/…,
+// Browser-tab title for each page, e.g. "My plan · Gymnazzium". Guide pages (/paths/…, /body-types/…,
 // /learn/…) set their own title in Topic.jsx, so the guide text isn't needed here.
 const isGuidePage = (pathname) => /^\/(paths|body-types|learn)\//.test(pathname);
 function titleFor(pathname) {
@@ -92,7 +91,6 @@ function Layout() {
           <NavLink to="/shop" onClick={closeMenu}>{shopConfig.storeOpen ? 'Shop' : 'Merch'}</NavLink>
           {profile ? <NavLink to="/plan" onClick={closeMenu}>My plan</NavLink> : <Link to="/#register" onClick={closeMenu}>Register</Link>}
           {profile && <NavLink to="/challenges" onClick={closeMenu}>Challenges</NavLink>}
-          {profile && <NavLink to="/coach" onClick={closeMenu}>Coach</NavLink>}
           {backendEnabled && user && <NavLink to="/feed" onClick={closeMenu}>Feed</NavLink>}
           {PREMIUM_OPEN && backendEnabled && user && <NavLink to="/premium" onClick={closeMenu}>Premium</NavLink>}
           {isAdmin && <NavLink to="/admin" onClick={closeMenu}>Admin</NavLink>}
