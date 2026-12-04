@@ -52,10 +52,12 @@ function Home() {
       <div className={`hero${dropOn ? ' after-drop' : ''}`} id="home-start">
         <div className="blob"></div>
         <div className="hero-visual">
-          {/* Real training photos from the exercise library (computers only; phones have the drop video above). */}
-          <div className="hero-photos" aria-hidden="true">
-            <img className="hero-photo main" src="/exercises/preacherCurl-1.webp" alt="" width="640" height="800" loading="lazy" decoding="async" />
-            <img className="hero-photo side" src="/exercises/tricepsPushdown-1.webp" alt="" width="640" height="800" loading="lazy" decoding="async" />
+          {/* Real training photos from the exercise library, full-bleed behind the wordmark and fading
+              into the page like the drop banner; they cross-fade slowly (computers only). */}
+          <div className="hero-bg" aria-hidden="true">
+            {['preacherCurl-1', 'shoulderPress-1', 'tricepsPushdown-1'].map((name, i) => (
+              <img key={name} src={`/exercises/${name}.webp`} alt="" width="640" height="800" loading="lazy" decoding="async" style={{ '--i': i }} />
+            ))}
           </div>
           <Wordmark className="hero-wordmark" />
         </div>
