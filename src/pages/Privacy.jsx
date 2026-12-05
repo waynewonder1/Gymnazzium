@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FEATURES } from '../lib/features';
+import { PREMIUM_OPEN } from '../lib/premium';
 
 const CONTACT = 'wonderwayne2006@gmail.com';
 const UPDATED = '18 October 2026';
@@ -29,7 +30,8 @@ function Privacy() {
         <li><strong>Login:</strong> your email address. Your password is handled by our login provider; we never see it.</li>
         <li><strong>Your plan:</strong> the answers you give when you build it (name, age, weight, height, gender, level, goals, how and when you train, start date, anything you write about what might get in your way) and your time zone, so reminders arrive at the right hour.</li>
         <li><strong>Your progress:</strong> workouts and exercises you tick, daily missions, logged sets and runs, {FEATURES.newProgress && 'body-weight weigh-ins, '}and badges.</li>
-        {FEATURES.newProgress && <li><strong>Progress photos:</strong> only if you add them. They're stored privately in your own folder: only you can open them (not other members, and not the public). Before saving, each photo is made smaller and its hidden details (like location and phone model) are removed. Delete any photo at any time; deleting your plan data or your account deletes all of them.</li>}
+        {FEATURES.newProgress && PREMIUM_OPEN && <li><strong>Progress photos and videos:</strong> only if you add them (Premium). Videos are saved as recorded. They're stored privately in your own folder: only you can open them (not other members, and not the public). Before saving, each photo is made smaller and its hidden details (like location and phone model) are removed. Delete any photo at any time; deleting your plan data or your account deletes all of them.</li>}
+        {FEATURES.bodyCheck && PREMIUM_OPEN && <li><strong>Know your stats (Premium, 18+):</strong> only when you tick the box and tap "Check my progress". Smaller copies of those photos (or 3 still frames of your video) are sent to Anthropic's Claude AI for that one check; Anthropic doesn't use them to train its AI. We keep only the written result (body-fat range and tips), which you can see and delete; deleting your plan data or account deletes it.</li>}
         <li><strong>Reminders:</strong> if you turn on push reminders, your device's push address and the dates reminders were sent.</li>
         <li><strong>Leaderboard:</strong> only if you join it, the display name you choose.</li>
         <li><strong>Community feed:</strong> only if you join it, your community name, who you follow, kudos you give, and posts made when you finish a workout, log a run or earn a badge (workout name, sets, exercises, PR count, run distance, time and pace). Never your body weight, the weights you lift or your location.</li>

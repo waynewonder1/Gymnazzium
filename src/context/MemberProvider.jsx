@@ -57,6 +57,7 @@ function MemberProvider({ children }) {
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState(null);
   const [adminFor, setAdminFor] = useState(null); // user id we confirmed is an admin
+  const [premiumFor, setPremiumFor] = useState(null); // user id we confirmed has Premium right now
   const [celebration, setCelebration] = useState(null); // { keys: newly earned badge keys, at }
   const dismissCelebration = useCallback(() => setCelebration(null), []);
   const [online, setOnline] = useState(() => !isOffline());
@@ -94,6 +95,18 @@ function MemberProvider({ children }) {
     let cancelled = false;
     supabase.rpc('is_admin').then(({ data }) => {
       if (!cancelled && data === true) setAdminFor(userId);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, online]);
+
+  // Premium check (progress photos and videos). The database enforces it; this only shows or hides.
+  useEffect(() => {
+    if (!userId || !online) return;
+    let cancelled = false;
+    supabase.rpc('is_premium').then(({ data }) => {
+      if (!cancelled && data === true) setPremiumFor(userId);
     });
     return () => {
       cancelled = true;
@@ -271,6 +284,7 @@ function MemberProvider({ children }) {
         supabase.from('profiles').delete().eq('user_id', userId),
         supabase.from('progress').delete().eq('user_id', userId),
         deleteAllPhotos(userId).catch(() => {}),
+        supabase.from('body_checks').delete().eq('user_id', userId),
       ]);
     }
   };
@@ -290,6 +304,7 @@ function MemberProvider({ children }) {
     authReady,
     user,
     isAdmin: Boolean(userId) && adminFor === userId,
+    isPremium: Boolean(userId) && premiumFor === userId,
     profile,
     progress,
     syncing,

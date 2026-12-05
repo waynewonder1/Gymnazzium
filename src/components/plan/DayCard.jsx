@@ -81,7 +81,10 @@ function DayCard({ day, relation, progress, onToggleCheck, onToggleDone, onToggl
                             <span className="dose-target">target {item.dose}</span>
                           </span>
                         ) : (
-                          <span className="dose">{item.dose}</span>
+                          <span className="dose">
+                            {item.dose}
+                            {item.extraSet && <span className="extra-set" title="Added after your Know your stats check">+1 set · {item.extraSet}</span>}
+                          </span>
                         )}
                       </span>
                       <span className="cue">

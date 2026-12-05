@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Overview from '../components/progress/Overview';
 import BodyTab from '../components/progress/BodyTab';
 import { FEATURES } from '../lib/features';
+import { PREMIUM_OPEN } from '../lib/premium';
 import { useMember } from '../context/member';
 import { addDays, exerciseInfo, parseDate } from '../lib/plan';
 import { formatSets, history, prFor } from '../lib/lifts';
@@ -11,7 +12,7 @@ import { formatPace, formatTime, runHistory, runPrFor, runTotals } from '../lib/
 const fmtDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 
 function Progress() {
-  const { profile, progress, authReady, syncing } = useMember();
+  const { profile, progress, authReady, syncing, isAdmin } = useMember();
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab');
 
@@ -31,7 +32,7 @@ function Progress() {
   const tabs = [
     ['overview', 'Overview'],
     ['exercises', 'Exercises'],
-    ['body', 'Body & photos'],
+    ['body', PREMIUM_OPEN || isAdmin ? 'Body & photos' : 'Body weight'],
   ];
   const active = tabs.some(([id]) => id === tab) ? tab : 'overview';
 

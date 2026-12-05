@@ -1666,6 +1666,7 @@ nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:norm
 .weigh-in label{ display:flex; flex-direction:column; gap:6px; font-size:0.8rem; font-weight:600; color:var(--text-dim); }
 .weigh-in input{ font:inherit; font-size:1.1rem; width:140px; padding:10px 12px; border-radius:10px; border:1px solid rgba(var(--ink),0.18); background:var(--bg); color:var(--text); }
 
+.weight-empty{ margin:12px 0; padding:22px 14px; border-radius:12px; background:var(--bg); text-align:center; }
 .photos-card p{ margin-top:8px; }
 .photo-add{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; }
 .photo-add .chip{ cursor:pointer; }
@@ -1682,6 +1683,39 @@ nav .appearance-panel button{ margin:0; text-transform:none; letter-spacing:norm
 .photo-thumb{ position:relative; flex-shrink:0; width:92px; padding:0; border:0; border-radius:10px; overflow:hidden; cursor:pointer; background:var(--bg); }
 .photo-thumb img{ display:block; width:100%; aspect-ratio:3/4; object-fit:cover; }
 .photo-thumb span{ position:absolute; left:6px; bottom:6px; font-size:0.68rem; font-weight:700; text-transform:capitalize; color:#fff; background:rgba(0,0,0,0.55); padding:2px 7px; border-radius:999px; }
+.video-thumb video{ display:block; width:100%; aspect-ratio:3/4; object-fit:cover; pointer-events:none; }
+.video-thumb span{ text-transform:none; }
+.photo-viewer-body video{ max-width:100%; max-height:calc(100svh - 120px); border-radius:12px; background:#000; }
+.photo-due{ margin-top:12px; }
+.premium-lock{ margin-top:12px; padding:14px; border-radius:14px; background:var(--bg); border:1px dashed var(--steel, var(--line)); display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.premium-lock p{ margin:0; }
+.premium-badge{ font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px; color:#1a1406; background:var(--gold, #d9b45a); }
+.body-check{ margin-top:16px; }
+.body-check .lift-card-head{ align-items:flex-start; }
+.body-check .banner{ margin:12px 0 0; }
+.body-check-start{ display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+.body-check-start p{ margin:0; }
+.check-line{ display:flex; gap:10px; align-items:flex-start; font-size:0.9rem; line-height:1.45; color:var(--text-dim); cursor:pointer; }
+.check-line input{ margin-top:3px; accent-color:var(--accent); width:18px; height:18px; flex-shrink:0; }
+.row-gap{ display:flex; flex-wrap:wrap; gap:10px; }
+.body-check-result{ margin-top:16px; padding:16px; border-radius:14px; background:var(--bg); display:flex; flex-direction:column; gap:12px; }
+.body-check-result p{ margin:0; line-height:1.55; }
+.body-check-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.body-check-fat{ display:flex; flex-direction:column; align-items:flex-end; }
+.body-check-fat strong{ font-size:1.9rem; line-height:1; font-family:var(--display, inherit); }
+.body-check-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+.body-check-tags .chip{ font-size:0.8rem; padding:5px 11px; }
+.body-check-cols{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
+.body-check-cols ul{ margin:6px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:5px; font-size:0.92rem; line-height:1.45; }
+.body-check-cols .muted{ margin-top:4px; }
+.body-check-plan{ padding:10px 12px; border-radius:10px; background:var(--accent-soft); }
+.admin-preview{ margin-top:10px; color:var(--text); }
+.extra-set{ display:inline-block; margin-left:6px; font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--text); white-space:nowrap; }
+.body-check-since{ font-weight:600; }
+.body-check-cheer{ font-style:italic; color:var(--text-dim); }
+.body-check-history{ margin-top:14px; }
+.body-check-history ul{ list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.body-check-history li{ display:flex; justify-content:space-between; font-size:0.9rem; padding:8px 12px; border-radius:10px; background:var(--bg); }
 .photo-viewer{ position:fixed; inset:0; z-index:400; background:rgba(0,0,0,0.85); display:grid; place-items:center; padding:16px; }
 .photo-viewer-body{ display:flex; flex-direction:column; gap:10px; max-width:min(560px, 100%); max-height:100%; }
 .photo-viewer-body img{ max-width:100%; max-height:calc(100svh - 120px); object-fit:contain; border-radius:12px; }

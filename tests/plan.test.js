@@ -339,3 +339,29 @@ describe('day 1 is always a workout on new plans', () => {
     }
   });
 });
+
+describe('Know your stats → extra sets in the plan', async () => {
+  const { getDay, withFocus, focusActive } = await import('../src/lib/plan.js');
+  const base = { name: 'T', age: '25', weight: '75', height: '178', gender: 'Male', level: 'Intermediate', timeline: '3 months', startDate: '2026-11-02', challenges: [], lookingFor: 'Gym work', schedule: '4 days a week', goals: ['Build muscle'], gymStyle: '' };
+  const trainDays = Array.from({ length: 28 }, (_, i) => getDay(base, i)).filter((d) => d.type === 'train');
+
+  test('adds one set to the focus body part, for 5 weeks from the check', () => {
+    const profile = { ...base, statsFocus: { parts: ['Legs'], from: '2026-11-02' } };
+    const changed = trainDays.map((d) => withFocus(profile, d)).flatMap((d) => d.items.filter((it) => it.extraSet));
+    assert.ok(changed.length > 0, 'some leg exercise got an extra set');
+    for (const it of changed) {
+      assert.equal(it.extraSet, 'Legs');
+      const before = trainDays.flatMap((d) => d.items).find((x) => x.id === it.id);
+      assert.equal(Number(it.dose.split(' × ')[0]), Number(before.dose.split(' × ')[0]) + 1);
+    }
+    assert.equal(focusActive(profile, 34), true);
+    assert.equal(focusActive(profile, 35), false);
+    assert.equal(focusActive({ ...base, statsFocus: { parts: ['Legs'], from: '2026-11-10' } }, 3), false);
+  });
+
+  test('at most 3 extra sets a day, and no change without a check', () => {
+    const profile = { ...base, statsFocus: { parts: ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs'], from: '2026-11-02' } };
+    for (const d of trainDays) assert.ok(withFocus(profile, d).items.filter((it) => it.extraSet).length <= 3);
+    for (const d of trainDays) assert.deepEqual(withFocus(base, d), d);
+  });
+});

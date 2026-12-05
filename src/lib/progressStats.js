@@ -110,6 +110,17 @@ export const weightSeries = (progress) =>
     .map(([iso, kg]) => ({ date: parseDate(iso), iso, kg }))
     .sort((a, b) => a.date - b.date);
 
+// The weight graph: the weight they signed up with (on the plan's start day) and every weigh-in
+// after it, so the line starts with their first weigh-in instead of waiting for a second one.
+export function bodyWeightPoints(profile, progress) {
+  const series = weightSeries(progress);
+  const startKg = Number(profile?.weight);
+  if (!(startKg > 0) || !profile?.startDate) return series;
+  const start = parseDate(profile.startDate);
+  if (series.some((w) => w.date <= start)) return series;
+  return [{ date: start, iso: profile.startDate, kg: Math.round(startKg * 10) / 10, start: true }, ...series];
+}
+
 // Days in a month grid (Monday first) with the workouts done, for the calendar.
 export function monthGrid(profile, progress, year, month) {
   const start = parseDate(profile.startDate);

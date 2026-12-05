@@ -20,6 +20,7 @@ import { guideSeen } from '../lib/planGuide';
 import SplitPicker from '../components/plan/SplitPicker';
 import PersonaNote from '../components/plan/PersonaNote';
 import { DisciplineCard, MonthRecap, WelcomeBack } from '../components/plan/Discipline';
+import PhotoReminder from '../components/plan/PhotoReminder';
 
 function Plan() {
   const { profile, authReady, syncing } = useMember();
@@ -227,6 +228,7 @@ function PlanView({ profile }) {
         {online && syncError && <p className="banner warn">Couldn't save to your account ({syncError}). Your changes are kept on this device. We'll try again on your next change.</p>}
         <WelcomeBack profile={profile} progress={progress} />
         <MonthRecap profile={profile} progress={progress} />
+        <PhotoReminder profile={profile} progress={progress} />
         {today >= 0 && <DisciplineCard profile={profile} progress={progress} compact />}
         {today < 0 && <p className="banner">Your plan starts on {dateOf(0).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. Here's a preview of day one.</p>}
         {today >= total && <p className="banner">You finished your {profile.timeline} plan. Update your details to set the next target.</p>}

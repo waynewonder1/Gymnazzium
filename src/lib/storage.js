@@ -44,6 +44,9 @@ export function mergeProgress(remote, local) {
   for (const field of ['done', 'checks', 'missions', 'badges', 'runs', 'weights']) merged[field] = { ...remote?.[field], ...local?.[field] };
   merged.lifts = { ...remote?.lifts };
   for (const [id, days] of Object.entries(local?.lifts ?? {})) merged.lifts[id] = { ...merged.lifts[id], ...days };
+  // Date of the latest progress photo (for the monthly photo reminder): the newer one wins.
+  const photosAt = [remote?.photosAt, local?.photosAt].filter(Boolean).sort().at(-1);
+  if (photosAt) merged.photosAt = photosAt;
   return merged;
 }
 

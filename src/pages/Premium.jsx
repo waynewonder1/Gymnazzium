@@ -47,18 +47,9 @@ function Premium() {
   }, [user, reference, setParams]);
 
   if (!backendEnabled) return <Navigate to="/" replace />;
-  // Switched off (PREMIUM_OPEN): anyone with an old link sees a short note, no checkout.
+  // Switched off (PREMIUM_OPEN): nothing about Premium is shown, so an old link goes to the plan.
   // A payment that's still being confirmed (?reference=) is always allowed through.
-  if (!PREMIUM_OPEN && !reference) {
-    return (
-      <section className="page-top premium-page">
-        <div className="section-label">Premium</div>
-        <h1 className="page-title">Coming soon.</h1>
-        <p className="page-lead">Weekly calorie check-ins, Kenyan meal plans and more are on the way. Everything in Gymnazzium stays free in the meantime.</p>
-        <Link to="/plan" className="btn">Back to my plan</Link>
-      </section>
-    );
-  }
+  if (!PREMIUM_OPEN && !reference) return <Navigate to="/plan" replace />;
   if (!authReady) return <section className="page-top"><p className="muted">Loading…</p></section>;
 
   const status = premiumStatus(sub);

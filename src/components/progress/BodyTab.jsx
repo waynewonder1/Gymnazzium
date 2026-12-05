@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMember } from '../../context/member';
-import { weightSeries, withWeight } from '../../lib/progressStats';
+import { bodyWeightPoints, weightSeries, withWeight } from '../../lib/progressStats';
 import LiftChart from '../LiftChart';
 import ProgressPhotos from './ProgressPhotos';
 
@@ -19,11 +19,12 @@ function BodyTab({ profile, progress }) {
 function WeightLog({ profile, progress }) {
   const { saveProgress } = useMember();
   const series = weightSeries(progress);
+  const points = bodyWeightPoints(profile, progress);
   const latest = series.at(-1);
   const [kg, setKg] = useState(latest?.kg ?? profile.weight ?? '');
   const [saved, setSaved] = useState(false);
-  const first = series[0]?.kg ?? Number(profile.weight);
-  const change = latest && first ? Math.round((latest.kg - first) * 10) / 10 : null;
+  const first = points[0]?.kg;
+  const change = latest && first && points.length > 1 ? Math.round((latest.kg - first) * 10) / 10 : null;
 
   const save = (e) => {
     e.preventDefault();
@@ -41,11 +42,15 @@ function WeightLog({ profile, progress }) {
           <h3>Body weight</h3>
           <span className="muted small">{series.length ? `${series.length} weigh-in${series.length === 1 ? '' : 's'} · last ${shortDate(latest.date)}` : 'Weigh in once a week, same time of day'}</span>
         </div>
-        {change !== null && series.length > 1 && (
+        {change !== null && (
           <span className={`lift-change ${change < 0 ? 'up' : change > 0 ? 'down' : ''}`}>{change > 0 ? '+' : ''}{change} kg</span>
         )}
       </div>
-      {series.length > 1 && <LiftChart points={series.map((w) => ({ x: w.date, y: w.kg, label: `${w.kg} kg` }))} unit="kg" />}
+      {points.length > 1 ? (
+        <LiftChart points={points.map((w) => ({ x: w.date, y: w.kg, label: w.start ? `${w.kg} kg (start)` : `${w.kg} kg` }))} unit="kg" />
+      ) : (
+        <p className="weight-empty muted small">📈 Your graph starts with your first weigh-in{points[0] ? `, from your starting ${points[0].kg} kg` : ''}.</p>
+      )}
       <form className="weigh-in" onSubmit={save}>
         <label>
           Today's weight (kg)

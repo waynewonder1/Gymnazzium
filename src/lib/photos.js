@@ -1,6 +1,9 @@
 // Private progress photos, stored in the member's own folder of the 'progress-photos' bucket
 // (supabase/migrations/20261204000000_progress_photos.sql): only they can see, add or delete them.
 // File names carry the details, so no extra table is needed: <user id>/<YYYY-MM-DD>_<pose>_<random>.jpg
+// Short progress videos sit in the same folder: <user id>/<YYYY-MM-DD>_video_<random>.mp4 (or .mov/.webm).
+// Adding photos and videos is a Premium feature (the database checks it); members can always see
+// and delete what they already saved.
 import { supabase } from './supabase.js';
 
 export const BUCKET = 'progress-photos';
@@ -11,15 +14,62 @@ export const POSES = [
 ];
 const MAX_SIDE = 1080; // pixels on the longest side: sharp on a phone, ~100–200 KB as a JPEG
 
-const NAME = /^(\d{4}-\d{2}-\d{2})_(front|side|back)_([a-z0-9]+)\.jpg$/;
+const NAME = /^(\d{4}-\d{2}-\d{2})_(?:(front|side|back)_[a-z0-9]+\.jpg|(video)_[a-z0-9]+\.(?:mp4|mov|webm))$/;
 
-// "2026-12-04_front_k3x9.jpg" → { date: '2026-12-04', pose: 'front' }, or null for anything else.
+// "2026-12-04_front_k3x9.jpg" → { date: '2026-12-04', pose: 'front', video: false }
+// "2026-12-04_video_k3x9.mp4" → { date: '2026-12-04', pose: 'video', video: true }; null for anything else.
 export function parsePhotoName(name) {
   const m = NAME.exec(name);
-  return m ? { date: m[1], pose: m[2] } : null;
+  if (!m) return null;
+  return m[3] ? { date: m[1], pose: 'video', video: true } : { date: m[1], pose: m[2], video: false };
 }
 
-export const photoName = (date, pose, rand = Math.random().toString(36).slice(2, 8)) => `${date}_${pose}_${rand}.jpg`;
+const rand6 = () => Math.random().toString(36).slice(2, 8);
+export const photoName = (date, pose, rand = rand6()) => `${date}_${pose}_${rand}.jpg`;
+
+// ---------- Videos ----------
+// Videos can't be made smaller in the browser, so they're kept short instead.
+export const VIDEO_MAX_SECONDS = 15;
+export const VIDEO_MAX_MB = 40;
+const VIDEO_TYPES = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' };
+
+export const videoName = (date, type, rand = rand6()) => `${date}_video_${rand}.${VIDEO_TYPES[type] ?? 'mp4'}`;
+
+// Why a video can't be saved, or '' if it's fine.
+export function videoProblem({ type, size, seconds }) {
+  if (!VIDEO_TYPES[type]) return 'Use an MP4 or MOV video (the normal kind phones record).';
+  if (size > VIDEO_MAX_MB * 1024 * 1024) return `That video is too big. Keep it under ${VIDEO_MAX_MB} MB (about ${VIDEO_MAX_SECONDS} seconds).`;
+  if (seconds > VIDEO_MAX_SECONDS + 0.5) return `Keep videos to ${VIDEO_MAX_SECONDS} seconds or less: a slow turn on the spot is enough.`;
+  return '';
+}
+
+// How long a video file is, read by the browser (no upload needed).
+export function videoSeconds(file) {
+  return new Promise((resolve) => {
+    const v = document.createElement('video');
+    const url = URL.createObjectURL(file);
+    const done = (s) => { URL.revokeObjectURL(url); resolve(s); };
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => done(Number.isFinite(v.duration) ? v.duration : 0);
+    v.onerror = () => done(0);
+    v.src = url;
+  });
+}
+
+// ---------- Monthly reminder ----------
+// Starting photos any time; after that, new ones every 4 weeks so "then vs now" shows real change.
+export const PHOTO_EVERY_DAYS = 28;
+
+// { kind: 'first' } = no photos yet; { kind: 'again', days } = last ones are 4+ weeks old
+// and the member has trained at least a month; null = nothing to ask.
+export function photosDue(profile, lastPhoto, today = new Date()) {
+  const day = (iso) => Date.parse(`${iso}T12:00:00`);
+  const now = Date.parse(`${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}T12:00:00`);
+  if (!lastPhoto) return { kind: 'first' };
+  const days = Math.round((now - day(lastPhoto)) / 86_400_000);
+  const trained = profile?.startDate ? Math.round((now - day(profile.startDate)) / 86_400_000) : 0;
+  return days >= PHOTO_EVERY_DAYS && trained >= PHOTO_EVERY_DAYS ? { kind: 'again', days } : null;
+}
 
 // First and latest photo of the same pose, for "then vs now". null until there are two.
 export function compareFor(photos, pose) {
@@ -75,6 +125,14 @@ export async function uploadPhoto(userId, file, pose, date) {
   const blob = await shrink(file);
   const path = `${userId}/${photoName(date, pose)}`;
   await call(`object/${BUCKET}/${path}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }, body: blob });
+  return path;
+}
+
+export async function uploadVideo(userId, file, date) {
+  const problem = videoProblem({ type: file.type, size: file.size, seconds: await videoSeconds(file) });
+  if (problem) throw new Error(problem);
+  const path = `${userId}/${videoName(date, file.type)}`;
+  await call(`object/${BUCKET}/${path}`, { method: 'POST', headers: { 'Content-Type': file.type, 'x-upsert': 'false' }, body: file });
   return path;
 }
 
