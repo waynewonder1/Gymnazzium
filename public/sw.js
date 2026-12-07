@@ -12,7 +12,7 @@ const RUNTIME = 'gz-runtime-v1'; // Google Fonts
 // file saved in the background from matching the page's own request for it.
 const MATCH = { ignoreVary: true };
 // Small files only: the 512 px install icons (~190 KB each) are fetched by the phone when installing.
-const CORE = ['/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/badge-96.png', '/apple-touch-icon.png', '/brand/gymnazzium-metal.webp'];
+const CORE = ['/theme-init.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/badge-96.png', '/apple-touch-icon.png', '/brand/gymnazzium-metal.webp'];
 
 // Save index.html plus the app code it references, and drop code from older builds.
 async function cacheAppShell(response) {
