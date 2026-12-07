@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { markGuideSeen } from '../../lib/planGuide';
+import { startTour } from '../../lib/onboarding';
 
 // The steps of the walkthrough. Gym plans talk about weights; the others about bodyweight.
 function stepsFor(profile) {
@@ -27,7 +29,7 @@ function stepsFor(profile) {
       body: [
         'Tap ▶ Start workout. It takes you through one set at a time, with a rest timer in between.',
         "Missed a day? Don't double up, just do the next workout. Questions? DM @wonderrrr on TikTok or Instagram.",
-        'You can open this again any time with “How it works”.',
+        'Next, a quick look around the app: 1 minute. You can open this again any time with “How it works”.',
       ],
     },
   ];
@@ -36,6 +38,7 @@ function stepsFor(profile) {
 // "How it works" walkthrough for the plan page. Opens by itself the first time.
 function PlanGuide({ profile, open, onClose }) {
   const dialog = useRef(null);
+  const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const steps = stepsFor(profile);
   const s = steps[step];
@@ -61,8 +64,8 @@ function PlanGuide({ profile, open, onClose }) {
         {s.body.map((p) => <p key={p}>{p}</p>)}
         <div className="form-actions">
           {step > 0 && <button type="button" className="btn btn-sm btn-ghost" onClick={() => setStep(step - 1)}>← Back</button>}
-          <button type="button" className="btn btn-sm" onClick={last ? close : () => setStep(step + 1)}>{last ? "Let's go 💪" : 'Next →'}</button>
-          {!last && <button type="button" className="link-btn" onClick={close}>Skip</button>}
+          <button type="button" className="btn btn-sm" onClick={last ? () => { close(); startTour(navigate); } : () => setStep(step + 1)}>{last ? 'Show me around →' : 'Next →'}</button>
+          <button type="button" className="link-btn" onClick={close}>{last ? 'Skip the tour' : 'Skip'}</button>
         </div>
       </div>
     </dialog>

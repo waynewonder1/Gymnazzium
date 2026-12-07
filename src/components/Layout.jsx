@@ -13,6 +13,8 @@ import PageBoundary from './PageBoundary';
 import Feedback from './Feedback';
 import TeamReply from './TeamReply';
 import Welcome from './Welcome';
+import Tour from './Tour';
+import WhatsNew from './WhatsNew';
 import ThemeToggle from './ThemeToggle';
 import Wordmark from './Wordmark';
 import TabBar from './TabBar';
@@ -138,6 +140,8 @@ function Layout() {
       <BadgeToast />
       <Feedback />
       <Welcome />
+      <Tour />
+      <WhatsNew />
       {profile && (
         <TabBar
           menuOpen={menuOpen}
