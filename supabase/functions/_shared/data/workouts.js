@@ -122,6 +122,11 @@ export const exercises = {
   sprints: { name: 'Sprints', cue: 'Full sprint for 15–20 s, then at least 45 s rest.', kind: 'reps', base: 5, step: 1, max: 10, sets: 1, unit: 'sprints' },
   burpees: { name: 'Burpees', cue: 'Squat, jump back to a push-up, jump up. Steady rhythm.', kind: 'reps', base: 8, step: 2, max: 20 },
   squat: { name: 'Squats', cue: 'Feet shoulder-width, sit back until thighs are parallel.', kind: 'reps', base: 15, step: 5, max: 40 },
+
+  // Joint-friendly cardio (swapped in for jumping and running moves on 50-or-older plans)
+  marchInPlace: { name: 'Marching on the spot', cue: 'Lift your knees to a comfortable height and swing your arms. Hold a wall or chair for balance if you need to.', kind: 'hold', base: 45, step: 15, max: 120, unit: 's' },
+  briskWalk: { name: 'Brisk walk', cue: 'Walk fast enough that talking is a little harder, but still possible.', kind: 'minutes', base: 15, step: 5, max: 40, sets: 1 },
+  walkIntervals: { name: 'Fast walk intervals', cue: '1 minute of fast walking, then 1 minute easy. That’s one round.', kind: 'reps', base: 5, step: 1, max: 10, sets: 1, unit: 'rounds' },
 };
 
 // Session templates for home, calisthenics and cardio plans. Each path picks its own exercise list.

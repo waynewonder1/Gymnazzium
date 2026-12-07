@@ -3,32 +3,12 @@ import { Link } from 'react-router-dom';
 import { useMember } from '../../context/member';
 import { supabase } from '../../lib/supabase';
 import { FEATURES } from '../../lib/features';
-import { MIN_AGE, accessProblem, checkProblem } from '../../lib/bodyCheck';
-import { shrink } from '../../lib/photos';
+import { MIN_AGE, accessProblem, checkProblem, isCompare } from '../../lib/bodyCheck';
+import { photoToBase64, shrink, toBase64 } from '../../lib/photos';
 import { toISO } from '../../lib/plan';
 import { PREMIUM_OPEN } from '../../lib/premium';
 
 const niceDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const SIDE = 1024; // pixels on the longest side sent to the AI: enough detail, fewer tokens
-
-// A JPEG (base64, no prefix) of an image or a video frame, made smaller.
-function toBase64(source, width, height) {
-  const scale = Math.min(1, SIDE / Math.max(width, height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(width * scale);
-  canvas.height = Math.round(height * scale);
-  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
-}
-
-async function photoToBase64(src) {
-  const blob = typeof src === 'string' ? await (await fetch(src)).blob() : src;
-  const bitmap = await createImageBitmap(blob);
-  const out = toBase64(bitmap, bitmap.width, bitmap.height);
-  bitmap.close?.();
-  return out;
-}
-
 // Three still frames (a quarter, half and three quarters in) from a progress video.
 async function videoFrames(url) {
   const blob = await (await fetch(url)).blob();
@@ -89,8 +69,8 @@ function BodyCheck({ photos }) {
   useEffect(() => {
     if (!userId || !on) return undefined;
     let gone = false;
-    supabase.from('body_checks').select('id, created_at, result').eq('user_id', userId).order('created_at', { ascending: false }).limit(12)
-      .then(({ data }) => { if (!gone) setChecks(data ?? []); });
+    supabase.from('body_checks').select('id, created_at, result').eq('user_id', userId).order('created_at', { ascending: false }).limit(40)
+      .then(({ data }) => { if (!gone) setChecks((data ?? []).filter((c) => !isCompare(c.result)).slice(0, 12)); });
     supabase.from('body_check_trials').select('user_id').eq('user_id', userId).maybeSingle()
       .then(({ data }) => { if (!gone) setFreeUsed(Boolean(data)); });
     return () => { gone = true; };

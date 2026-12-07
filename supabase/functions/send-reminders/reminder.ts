@@ -9,7 +9,7 @@ type Profile = {
   timezone?: string;
   [key: string]: unknown;
 };
-type Progress = { done?: Record<string, boolean> };
+type Progress = { done?: Record<string, boolean>; photosAt?: string };
 type Day = { type: 'train' | 'rest'; title: string; focus: string; mission: string; minutes?: number; items?: unknown[]; sessionKey?: string };
 
 export type Reminder = {
@@ -44,7 +44,15 @@ export function localNow(timeZone: string | undefined, now: Date) {
 
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
 
-export function buildReminder(profile: Profile, progress: Progress | null, now: Date): Reminder | null {
+// Monthly progress photos (Premium): same 4 weeks as PHOTO_EVERY_DAYS in src/lib/photos.js.
+const PHOTO_EVERY_DAYS = 28;
+export const photosDueOn = (progress: Progress | null, localDate: string, premium: boolean) =>
+  premium && Boolean(progress?.photosAt) && daysBetween(progress!.photosAt!, localDate) >= PHOTO_EVERY_DAYS;
+
+// premium: the member has Premium (or is an admin), so they get the monthly photo reminder. It is
+// sent instead of the rest-day mission (or after today's workout is already done), never instead
+// of a workout reminder, and keeps coming on those days until they add new photos.
+export function buildReminder(profile: Profile, progress: Progress | null, now: Date, premium = false): Reminder | null {
   const local = localNow(profile.timezone, now);
   if (local.time < (profile.workoutTime || '06:30')) return null;
 
@@ -54,8 +62,19 @@ export function buildReminder(profile: Profile, progress: Progress | null, now: 
   const day = getDay(profile, index) as Day;
   const tag = `gymnazzium-${local.date}`;
 
+  const photos = photosDueOn(progress, local.date, premium);
+  const photoReminder: Reminder = {
+    localDate: local.date,
+    payload: {
+      title: '📸 Time for your monthly photos',
+      body: `${daysBetween(progress?.photosAt ?? local.date, local.date)} days since your last ones. Take new ones and see your progress side by side.`,
+      url: '/progress?tab=body',
+      tag,
+    },
+  };
+
   if (day.type === 'train') {
-    if (progress?.done?.[index]) return null; // already trained today
+    if (progress?.done?.[index]) return photos ? photoReminder : null; // already trained today
     return {
       localDate: local.date,
       payload: {
@@ -68,6 +87,7 @@ export function buildReminder(profile: Profile, progress: Progress | null, now: 
       },
     };
   }
+  if (photos) return photoReminder;
   return {
     localDate: local.date,
     payload: { title: `${day.title}: today's mission`, body: day.mission, url: '/plan', tag },

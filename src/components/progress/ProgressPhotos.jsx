@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMember } from '../../context/member';
-import { POSES, VIDEO_MAX_SECONDS, compareFor, deletePhotos, listPhotos, photosDue, uploadPhoto, uploadVideo } from '../../lib/photos';
+import { POSES, VIDEO_MAX_SECONDS, agoText, deletePhotos, listPhotos, photosDue, uploadPhoto, uploadVideo } from '../../lib/photos';
 import { toISO } from '../../lib/plan';
 import { PREMIUM_OPEN } from '../../lib/premium';
 import BodyCheck from './BodyCheck';
+import PhotoCompare from './PhotoCompare';
 
 const niceDate = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -20,7 +21,6 @@ function ProgressPhotos() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [pose, setPose] = useState('front');
-  const [comparePose, setComparePose] = useState('front');
   const [open, setOpen] = useState(null);
   const input = useRef(null);
   const videoInput = useRef(null);
@@ -98,7 +98,6 @@ function ProgressPhotos() {
 
   const pictures = (photos ?? []).filter((p) => !p.video);
   const videos = (photos ?? []).filter((p) => p.video);
-  const compare = photos ? compareFor(pictures, comparePose) : null;
   const due = photos && canAdd ? photosDue(profile, photos[0]?.date) : null;
   const byDate = pictures.reduce((acc, p) => ({ ...acc, [p.date]: [...(acc[p.date] ?? []), p] }), {});
 
@@ -142,27 +141,7 @@ function ProgressPhotos() {
         <p className="muted">Loading your photos…</p>
       ) : photos.length === 0 ? null : (
         <>
-          <div className="photo-compare">
-            <div className="photo-compare-head">
-              <strong>Then vs now</strong>
-              <div className="chips">
-                {POSES.map((p) => (
-                  <button key={p.id} type="button" className={`chip${comparePose === p.id ? ' active' : ''}`} aria-pressed={comparePose === p.id} onClick={() => setComparePose(p.id)}>{p.label}</button>
-                ))}
-              </div>
-            </div>
-            {compare ? (
-              <>
-                <div className="photo-compare-pair">
-                  <figure><img src={compare.then.url} alt={`${comparePose} photo, ${niceDate(compare.then.date)}`} /><figcaption>{niceDate(compare.then.date)}</figcaption></figure>
-                  <figure><img src={compare.now.url} alt={`${comparePose} photo, ${niceDate(compare.now.date)}`} /><figcaption>{niceDate(compare.now.date)}</figcaption></figure>
-                </div>
-                <p className="muted small">{compare.days} day{compare.days === 1 ? '' : 's'} apart.</p>
-              </>
-            ) : (
-              <p className="muted small">Add a second {comparePose} photo on another day to see the change side by side.</p>
-            )}
-          </div>
+          <PhotoCompare pictures={pictures} canAdd={canAdd} />
 
           {videos.length > 0 && (
             <div className="photo-day">
@@ -171,7 +150,7 @@ function ProgressPhotos() {
                 {videos.map((p) => (
                   <button key={p.path} type="button" className="photo-thumb video-thumb" onClick={() => setOpen(p)} aria-label={`Open video from ${niceDate(p.date)}`}>
                     <video src={`${p.url}#t=0.1`} preload="metadata" muted playsInline />
-                    <span>▶ {niceDate(p.date)}</span>
+                    <span>▶ {agoText(p.date)}</span>
                   </button>
                 ))}
               </div>
@@ -181,7 +160,7 @@ function ProgressPhotos() {
           <div className="photo-days">
             {Object.entries(byDate).map(([date, list]) => (
               <div key={date} className="photo-day">
-                <span className="muted small">{niceDate(date)}</span>
+                <span className="muted small">{niceDate(date)} · <span className="photo-age">taken {agoText(date)}</span></span>
                 <div className="photo-row">
                   {list.map((p) => (
                     <button key={p.path} type="button" className="photo-thumb" onClick={() => setOpen(p)} aria-label={`Open ${p.pose} photo from ${niceDate(p.date)}`}>
@@ -205,7 +184,7 @@ function ProgressPhotos() {
               <img src={open.url} alt={`${open.pose} photo, ${niceDate(open.date)}`} />
             )}
             <div className="photo-viewer-bar">
-              <span>{open.pose} · {niceDate(open.date)}</span>
+              <span>{open.pose} · {niceDate(open.date)} · {agoText(open.date)}</span>
               <button type="button" className="btn btn-sm btn-ghost danger" onClick={() => remove(open)}>Delete</button>
               <button type="button" className="btn btn-sm" onClick={() => setOpen(null)}>Close</button>
             </div>

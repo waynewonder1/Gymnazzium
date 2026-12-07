@@ -23,6 +23,7 @@ export const formatKES = (kes) => `KES ${Number(kes).toLocaleString('en-KE')}`;
 
 // What Premium includes. "soon" items aren't built yet; the page says so honestly.
 export const PREMIUM_FEATURES = [
+  { icon: '📸', title: 'Progress photos and videos', text: 'Private front, side and back photos plus short videos, a reminder every month, and then vs now side by side.' },
   { icon: '📊', title: 'Weekly calorie check-in', text: 'Your calorie target adjusts every week from your real weight trend and what you eat.', soon: true },
   { icon: '🍽️', title: 'Kenyan meal plans', text: 'A 7-day meal plan for your goal, with a shopping list in KES.', soon: true },
   { icon: '📷', title: 'Snap my meal', text: 'Log a meal from a photo or by describing it.', soon: true },

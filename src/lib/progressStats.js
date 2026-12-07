@@ -121,6 +121,30 @@ export function bodyWeightPoints(profile, progress) {
   return [{ date: start, iso: profile.startDate, kg: Math.round(startKg * 10) / 10, start: true }, ...series];
 }
 
+// ---------- Photo progress ----------
+// What the member did between two progress photos, for the "then vs now" congratulations:
+// days apart, workouts finished, records set, and weight change (nearest weigh-ins, or the
+// sign-up weight for the start). Any number that isn't known is null.
+export function photoProgress(profile, progress, thenIso, nowIso) {
+  const days = Math.round((parseDate(nowIso) - parseDate(thenIso)) / DAY);
+  const start = profile?.startDate ? parseDate(profile.startDate) : null;
+  const inside = (index) => {
+    if (!start) return false;
+    const iso = toISO(addDays(start, index));
+    return iso >= thenIso && iso <= nowIso;
+  };
+  const workouts = start ? doneIndexes(progress).filter(inside).length : 0;
+  const prs = start ? records(profile, progress).filter((r) => inside(r.index)).length : 0;
+  // Weight: the last weigh-in on or before each photo day (the first photo may predate every
+  // weigh-in, then the first one within 2 weeks after it counts).
+  const points = bodyWeightPoints(profile, progress);
+  const before = (iso) => points.filter((p) => p.iso <= iso).at(-1);
+  const thenPoint = before(thenIso) ?? points.find((p) => p.iso > thenIso && (parseDate(p.iso) - parseDate(thenIso)) / DAY <= 14);
+  const nowPoint = before(nowIso);
+  const kgChange = thenPoint && nowPoint && nowPoint.iso > thenPoint.iso ? Math.round((nowPoint.kg - thenPoint.kg) * 10) / 10 : null;
+  return { days, workouts, prs, kgChange };
+}
+
 // Days in a month grid (Monday first) with the workouts done, for the calendar.
 export function monthGrid(profile, progress, year, month) {
   const start = parseDate(profile.startDate);

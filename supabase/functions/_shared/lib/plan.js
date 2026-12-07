@@ -2,6 +2,8 @@
 // Everything is computed from the profile, so the same profile always gives the same plan.
 import { RUN_GOAL, exercises, gymSplit, gymStyleFor, gymStyles, gymWeek, homeNotes, homeSwap, homeSplit, homeWeek, pathSplits, runLevels, runRules, sessions } from '../data/workouts.js';
 import { challenges, milestones, missions, weeklyMission } from '../data/coaching.js';
+import { GENTLE_SWAPS, GENTLE_TITLES } from '../data/personas.js';
+import { exerciseMeta } from '../data/exerciseMeta.js';
 
 export const TIMELINE_DAYS = { '1 month': 28, '3 months': 84, '6 months': 182, '1 year+': 364 };
 
@@ -401,7 +403,7 @@ export function homeVersion(profile, day) {
   if (!session) return null;
   const { index, date, week, phase, mission, obstacle } = day;
   const home = bodyweightSession(profile, { index, date, week, phase, mission, obstacle }, session, day.sessionKey);
-  return { ...home, title: `${session.title} at home`, atHome: true, gymTitle: day.title };
+  return adapt(profile, { ...home, title: `${session.title} at home`, atHome: true, gymTitle: day.title });
 }
 
 function restDay(profile, base) {
@@ -518,7 +520,7 @@ export function routineTemplate(profile, source) {
   return { days, customExercises: { ...(profile.routine?.customExercises ?? {}) } };
 }
 
-export function getDay(profile, index) {
+function buildDay(profile, index) {
   const offsets = SCHEDULE_OFFSETS[profile.schedule] ?? [0, 2, 4];
   const week = Math.floor(index / 7);
   const dow = index % 7;
@@ -562,6 +564,62 @@ export function getDay(profile, index) {
     cooldown: '5 min cool-down: walk it off and stretch what you trained.',
     minutes: 10 + items.length * 5,
   };
+}
+
+// "Which sounds most like you?" adjustments to a finished day. 50 or older: jumping and running
+// moves become joint-friendly ones, and the warm-up is longer. A member's own routine is left as built.
+function adapt(profile, day) {
+  if (profile.persona !== 'over50' || usesRoutine(profile) || day.type !== 'train' || !day.items) return day;
+  const used = new Set(day.items.map((it) => it.id));
+  const items = day.items.flatMap((it) => {
+    const options = GENTLE_SWAPS[it.id];
+    if (!options) return [it];
+    used.delete(it.id);
+    const to = options.find((id) => !used.has(id) && exercises[id]);
+    if (!to) return []; // every gentle option is already in this workout: leave the jumping move out
+    used.add(to);
+    const ex = exercises[to];
+    const group = ['Run', 'Speed'].includes(it.group) ? 'Walk' : it.group;
+    return [{ ...it, id: to, name: ex.name, cue: ex.cue, group, ...prescribe(ex, day.phase, profile.level) }];
+  });
+  const warmup = 'Warm up for 8–10 minutes: march on the spot, roll your shoulders, circle your hips and ankles, then one easy round of the first exercise.';
+  return { ...day, ...GENTLE_TITLES[day.sessionKey], items, warmup, gentle: true };
+}
+
+// ---------- Know your stats → the plan ----------
+// After a stats check, the body parts it says to focus on get one extra set (main muscle only, up to
+// 3 exercises a day) for the next 5 weeks. A new check replaces it. A member's own routine is left as built.
+export const FOCUS_PARTS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Abs'];
+const FOCUS_MUSCLES = { Chest: ['Chest'], Back: ['Back'], Shoulders: ['Shoulders'], Arms: ['Biceps', 'Triceps', 'Forearms'], Legs: ['Legs'], Glutes: ['Glutes'], Abs: ['Abs', 'Obliques'] };
+export const FOCUS_DAYS = 35;
+const MAX_EXTRA = 3;
+
+// Is this plan day inside the 5 weeks after the stats check?
+export function focusActive(profile, index) {
+  const f = profile.statsFocus;
+  if (!f?.from || !f.parts?.length || !profile.startDate) return false;
+  const day = Math.round((addDays(parseDate(profile.startDate), index) - parseDate(f.from)) / 86_400_000);
+  return day >= 0 && day < FOCUS_DAYS;
+}
+
+export function withFocus(profile, day) {
+  if (day.type !== 'train' || !day.items || usesRoutine(profile) || !focusActive(profile, day.index)) return day;
+  const parts = profile.statsFocus.parts.filter((p) => FOCUS_MUSCLES[p]);
+  let extra = 0;
+  const items = day.items.map((it) => {
+    if (extra >= MAX_EXTRA) return it;
+    const main = exerciseMeta[it.id]?.muscles?.[0];
+    const part = parts.find((p) => FOCUS_MUSCLES[p].includes(main));
+    const m = /^(\d+) × /.exec(it.dose ?? '');
+    if (!part || !m) return it;
+    extra++;
+    return { ...it, dose: it.dose.replace(m[0], `${Number(m[1]) + 1} × `), extraSet: part };
+  });
+  return extra ? { ...day, items } : day;
+}
+
+export function getDay(profile, index) {
+  return withFocus(profile, adapt(profile, buildDay(profile, index)));
 }
 
 // Streak = consecutive completed training days, counting back from today.

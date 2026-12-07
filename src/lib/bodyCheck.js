@@ -107,3 +107,67 @@ export function cleanResult(raw, profile = {}) {
     encouragement: text(raw.encouragement, 200),
   };
 }
+
+// ---------- What changed (Premium) ----------
+// Claude looks at the first and latest photo of one pose and names the changes it can honestly
+// see ("Abs look more defined"), to keep the member going. Saved in body_checks with
+// result.kind = 'compare' (separate monthly limit, never counts as a Know your stats check).
+export const COMPARES_PER_30_DAYS = 6; // a new set each month, each pose, plus a retry
+
+export const isCompare = (result) => result?.kind === 'compare';
+
+// '' = allowed, otherwise the reason (shown to the member).
+export function compareProblem({ age, premium, recent = [], now = new Date() }) {
+  if (!premium) return 'Seeing what changed is part of Premium.';
+  if (!(Number(age) >= MIN_AGE)) return `This is for members ${MIN_AGE} and over.`;
+  const lastMonth = recent.filter((r) => now - new Date(r) < 30 * DAY);
+  if (lastMonth.length >= COMPARES_PER_30_DAYS) return "You've compared a lot this month. Try again next month with new photos.";
+  return '';
+}
+
+export const COMPARE_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['usable', 'changes', 'cheer'],
+  properties: {
+    usable: { type: 'boolean', description: 'false if either photo is too dark, blurry, covered, or the two are too different (pose, distance) to compare' },
+    changes: {
+      type: 'array',
+      description: '0-3 changes clearly visible between the first and the latest photo. Empty if none are clear.',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['part', 'note'],
+        properties: {
+          part: { type: 'string', enum: BODY_PARTS },
+          note: { type: 'string', description: 'short, upbeat, specific, e.g. "Abs look more defined" or "Shoulders look broader"' },
+        },
+      },
+    },
+    cheer: { type: 'string', description: 'one warm sentence; if no change is clear yet, praise the consistency and say visible change takes time' },
+  },
+};
+
+export const COMPARE_PROMPT = `You are the progress coach in Gymnazzium, a Kenyan fitness app. A member sends two of their own private progress photos of the same pose: the FIRST image is older, the SECOND is the latest. Find what has improved, to motivate them to keep going.
+
+Rules:
+- Only name changes you can clearly see in the photos. Never invent or exaggerate. If nothing is clearly different, return no changes and praise their consistency instead; visible change often takes 8-12 weeks.
+- Talk about muscle and leanness only (for example "Abs look more defined", "Chest looks fuller", "Shoulders look broader", "Waist looks tighter"). Never comment on attractiveness, skin, face, or anything not related to fitness. Never say anything negative about their body.
+- Light, angle or clothing differences are not progress. If the photos are too different to compare fairly, set usable=false.
+- Simple English, short and upbeat. Each note under 8 words.`;
+
+export const compareNote = ({ pose, days, workouts }) =>
+  `Pose: ${pose}. The photos are ${days} days apart${workouts ? ` and the member finished ${workouts} workouts in between` : ''}. What has improved?`;
+
+// Keep the model's answer in bounds before it is saved or shown.
+export function cleanCompare(raw, { pose, thenDate, nowDate }) {
+  const base = { kind: 'compare', pose, thenDate, nowDate };
+  if (!raw || raw.usable === false) return { ...base, usable: false, changes: [], cheer: '' };
+  const seen = new Set();
+  const changes = (Array.isArray(raw.changes) ? raw.changes : [])
+    .filter((c) => BODY_PARTS.includes(c?.part) && !seen.has(c.part) && seen.add(c.part))
+    .map((c) => ({ part: c.part, note: text(c.note, 80) }))
+    .filter((c) => c.note)
+    .slice(0, 3);
+  return { ...base, usable: true, changes, cheer: text(raw.cheer, 200) };
+}

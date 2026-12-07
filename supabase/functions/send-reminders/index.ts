@@ -51,11 +51,15 @@ Deno.serve(async (req) => {
   const userIds = [...byUser.keys()];
   if (userIds.length === 0) return Response.json({ members: 0, sent: 0 });
 
-  const [{ data: profiles }, { data: progressRows }] = await Promise.all([
+  const [{ data: profiles }, { data: progressRows }, { data: subscribers }, { data: admins }] = await Promise.all([
     supabase.from('profiles').select('user_id, data').in('user_id', userIds),
     supabase.from('progress').select('user_id, data').in('user_id', userIds),
+    supabase.from('subscriptions').select('user_id').in('user_id', userIds).gt('premium_until', new Date().toISOString()),
+    supabase.from('admins').select('user_id').in('user_id', userIds),
   ]);
   const progressByUser = new Map((progressRows ?? []).map((r) => [r.user_id, r.data]));
+  // Premium members and admins also get the monthly progress-photo reminder.
+  const premium = new Set([...(subscribers ?? []), ...(admins ?? [])].map((r) => r.user_id));
 
   const now = new Date();
   let sent = 0;
@@ -63,7 +67,7 @@ Deno.serve(async (req) => {
   let failed = 0;
 
   for (const { user_id, data: profile } of profiles ?? []) {
-    const reminder = buildReminder(profile, progressByUser.get(user_id) ?? null, now);
+    const reminder = buildReminder(profile, progressByUser.get(user_id) ?? null, now, premium.has(user_id));
     if (!reminder) continue;
 
     // Claim today's slot first; if it already exists the reminder was sent on an earlier run.

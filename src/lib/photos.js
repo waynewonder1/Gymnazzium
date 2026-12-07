@@ -71,6 +71,19 @@ export function photosDue(profile, lastPhoto, today = new Date()) {
   return days >= PHOTO_EVERY_DAYS && trained >= PHOTO_EVERY_DAYS ? { kind: 'again', days } : null;
 }
 
+// How long ago a photo was taken, in plain words: "today", "yesterday", "12 days ago", "2 months ago".
+export function agoText(iso, today = new Date()) {
+  const now = Date.parse(`${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}T12:00:00`);
+  const days = Math.round((now - Date.parse(`${iso}T12:00:00`)) / 86_400_000);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 45) return `${days} days ago`;
+  const months = Math.round(days / 30.4);
+  if (months < 12) return `${months} months ago`;
+  const years = Math.round(days / 365);
+  return years <= 1 ? 'a year ago' : `${years} years ago`;
+}
+
 // First and latest photo of the same pose, for "then vs now". null until there are two.
 export function compareFor(photos, pose) {
   const same = photos.filter((p) => p.pose === pose).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
@@ -92,6 +105,27 @@ export async function shrink(file) {
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close?.();
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not read that photo.'))), 'image/jpeg', 0.82));
+}
+
+// ---------- Sending photos to the AI ----------
+const SIDE = 1024; // pixels on the longest side sent to the AI: enough detail, fewer tokens
+
+// A JPEG (base64, no prefix) of an image or a video frame, made smaller.
+export function toBase64(source, width, height) {
+  const scale = Math.min(1, SIDE / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
+}
+
+export async function photoToBase64(src) {
+  const blob = typeof src === 'string' ? await (await fetch(src)).blob() : src;
+  const bitmap = await createImageBitmap(blob);
+  const out = toBase64(bitmap, bitmap.width, bitmap.height);
+  bitmap.close?.();
+  return out;
 }
 
 async function call(path, init) {
