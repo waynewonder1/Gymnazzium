@@ -47,10 +47,10 @@ export const drop = {
   // "Drop 01 in motion": short clips on the home page and the shop; each opens its piece.
   reel: [
     { src: '/merch/clip-longsleeve-turn.mp4', poster: '/merch/clip-longsleeve-turn.jpg', item: 'longsleeve', label: 'Long sleeve · the back print' },
-    { src: '/merch/clip-sleeveless-flex.mp4', poster: '/merch/clip-sleeveless-flex.jpg', item: 'sleeveless', label: 'Sleeveless · built to flex' },
+    { src: '/merch/clip-sleeveless-gym-turn.mp4', poster: '/merch/clip-sleeveless-gym-turn.jpg', item: 'sleeveless', label: 'Sleeveless · built to flex' },
     { src: '/merch/clip-both-pieces.mp4', poster: '/merch/clip-both-pieces.jpg', item: 'longsleeve', label: 'Both pieces of Drop 01' },
     { src: '/merch/clip-longsleeve-arms.mp4', poster: '/merch/clip-longsleeve-arms.jpg', item: 'longsleeve', label: 'Long sleeve · compression fit' },
-    { src: '/merch/clip-sleeveless-turn.mp4', poster: '/merch/clip-sleeveless-turn.jpg', item: 'sleeveless', label: 'Sleeveless · front to back' },
+    { src: '/merch/clip-sleeveless-gym-flex.mp4', poster: '/merch/clip-sleeveless-gym-flex.jpg', item: 'sleeveless', label: 'Sleeveless · the back print' },
   ],
   // clip: a short video, the first slide of the piece's carousel. photos: the rest of the carousel
   // (the first photo is also used wherever a single picture is needed).
@@ -69,12 +69,13 @@ export const drop = {
     {
       id: 'drop01-sleeveless', name: 'Gymnazzium sleeveless top', price: 1000, mockup: 'vest', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
       description: 'Sleeveless compression top for hot sessions and full range of motion. Big GYMNAZZIUM print on the back, small logo on the chest.',
-      clip: { src: '/merch/clip-sleeveless-turn.mp4', poster: '/merch/clip-sleeveless-turn.jpg', alt: 'Video: the sleeveless top, front then back' },
+      clip: { src: '/merch/clip-sleeveless-gym-turn.mp4', poster: '/merch/clip-sleeveless-gym-turn.jpg', alt: 'Video: the sleeveless top, front then a back flex' },
       photos: [
-        { src: '/merch/sleeveless-back.jpg', alt: 'Back of the sleeveless top, worn: big GYMNAZZIUM print' },
+        { src: '/merch/sleeveless-gym-flex.jpg', alt: 'Back of the sleeveless top in the gym, double biceps: big GYMNAZZIUM print' },
+        { src: '/merch/sleeveless-gym-close.jpg', alt: 'Close-up of the back print, arms flexed' },
         { src: '/merch/sleeveless-front.jpg', alt: 'Front of the sleeveless top, worn' },
+        { src: '/merch/sleeveless-gym-back.jpg', alt: 'The back print up close' },
         { src: '/merch/sleeveless-flat.jpg', alt: 'The sleeveless top laid flat, back print showing' },
-        { src: '/merch/sleeveless-back-2.jpg', alt: 'Back of the sleeveless top, hands on hips' },
       ],
     },
   ],
