@@ -58,12 +58,12 @@ export const drop = {
     {
       id: 'drop01-longsleeve', name: 'Gymnazzium long sleeve', price: 1400, mockup: 'longsleeve', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
       description: 'Compression long sleeve for heavy days and cold mornings. Big GYMNAZZIUM print on the back, small logo on the chest.',
-      clip: { src: '/merch/clip-longsleeve-gym-turn.mp4', poster: '/merch/clip-longsleeve-gym-turn.jpg', alt: 'Video: the long sleeve from the back, arms coming up' },
+      clip: { src: '/merch/clip-longsleeve-gym-turn.mp4', poster: '/merch/clip-longsleeve-gym-turn.jpg', alt: 'Video: the long sleeve from the back, arms down: the print and both sleeves' },
       photos: [
-        { src: '/merch/longsleeve-gym-back.jpg', alt: 'Back of the long sleeve in the gym: big GYMNAZZIUM print across the shoulders' },
-        { src: '/merch/longsleeve-gym-flex.jpg', alt: 'The long sleeve from the back, arms up' },
+        { src: '/merch/longsleeve-gym-back.jpg', alt: 'Back of the long sleeve in the gym: big GYMNAZZIUM print, both sleeves' },
+        { src: '/merch/longsleeve-gym-side.jpg', alt: 'The long sleeve from the side: the sleeve from shoulder to wrist' },
         { src: '/merch/longsleeve-front.jpg', alt: 'Front of the long sleeve, worn' },
-        { src: '/merch/longsleeve-gym-close.jpg', alt: 'The back print up close' },
+        { src: '/merch/longsleeve-gym-close.jpg', alt: 'Back of the long sleeve, arms down' },
         { src: '/merch/longsleeve-hanger.jpg', alt: 'The long sleeve on a hanger, back print showing' },
       ],
     },
