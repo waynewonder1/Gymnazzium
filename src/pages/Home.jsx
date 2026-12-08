@@ -61,11 +61,12 @@ function Home() {
               ['/exercises/rearDeltFly-1.webp', '45% 58%'],
               ['/exercises/latPulldown-2.webp', '50% 100%', '-16%'], // lifted so the back sits above the fade
               ['/merch/sleeveless-gym-flex.jpg', '50% 30%'],
+              ['/merch/longsleeve-gym-back.jpg', '50% 30%'],
               ['/exercises/benchPress-1.webp', '62% 48%'],
               ['/exercises/chestFly-1.webp', '50% 40%'],
               ['/exercises/inclineBench-1.webp', '64% 72%'],
               ['/exercises/tricepsPushdown-1.webp', '60% 35%'],
-              ['/exercises/deadHang-1.webp', '50% 30%'],
+              ['/merch/longsleeve-gym-close.jpg', '50% 25%'],
             ].map(([src, pos, lift = '0%'], i) => (
               <img key={src} src={src} alt="" width="640" height="800" loading="lazy" decoding="async" style={{ '--i': i, '--pos': pos, '--lift': lift }} />
             ))}
