@@ -46,10 +46,10 @@ export const drop = {
   },
   // "Drop 01 in motion": short clips on the home page and the shop; each opens its piece.
   reel: [
-    { src: '/merch/clip-longsleeve-turn.mp4', poster: '/merch/clip-longsleeve-turn.jpg', item: 'longsleeve', label: 'Long sleeve · the back print' },
+    { src: '/merch/clip-longsleeve-gym-turn.mp4', poster: '/merch/clip-longsleeve-gym-turn.jpg', item: 'longsleeve', label: 'Long sleeve · the back print' },
     { src: '/merch/clip-sleeveless-gym-turn.mp4', poster: '/merch/clip-sleeveless-gym-turn.jpg', item: 'sleeveless', label: 'Sleeveless · built to flex' },
     { src: '/merch/clip-both-pieces.mp4', poster: '/merch/clip-both-pieces.jpg', item: 'longsleeve', label: 'Both pieces of Drop 01' },
-    { src: '/merch/clip-longsleeve-arms.mp4', poster: '/merch/clip-longsleeve-arms.jpg', item: 'longsleeve', label: 'Long sleeve · compression fit' },
+    { src: '/merch/clip-longsleeve-gym-fit.mp4', poster: '/merch/clip-longsleeve-gym-fit.jpg', item: 'longsleeve', label: 'Long sleeve · compression fit' },
     { src: '/merch/clip-sleeveless-gym-flex.mp4', poster: '/merch/clip-sleeveless-gym-flex.jpg', item: 'sleeveless', label: 'Sleeveless · the back print' },
   ],
   // clip: a short video, the first slide of the piece's carousel. photos: the rest of the carousel
@@ -58,12 +58,13 @@ export const drop = {
     {
       id: 'drop01-longsleeve', name: 'Gymnazzium long sleeve', price: 1400, mockup: 'longsleeve', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
       description: 'Compression long sleeve for heavy days and cold mornings. Big GYMNAZZIUM print on the back, small logo on the chest.',
-      clip: { src: '/merch/clip-longsleeve-turn.mp4', poster: '/merch/clip-longsleeve-turn.jpg', alt: 'Video: the long sleeve, front then back' },
+      clip: { src: '/merch/clip-longsleeve-gym-turn.mp4', poster: '/merch/clip-longsleeve-gym-turn.jpg', alt: 'Video: the long sleeve from the back, arms coming up' },
       photos: [
-        { src: '/merch/longsleeve-back.jpg', alt: 'Back of the long sleeve, worn: big GYMNAZZIUM print across the shoulders' },
+        { src: '/merch/longsleeve-gym-back.jpg', alt: 'Back of the long sleeve in the gym: big GYMNAZZIUM print across the shoulders' },
+        { src: '/merch/longsleeve-gym-flex.jpg', alt: 'The long sleeve from the back, arms up' },
         { src: '/merch/longsleeve-front.jpg', alt: 'Front of the long sleeve, worn' },
+        { src: '/merch/longsleeve-gym-close.jpg', alt: 'The back print up close' },
         { src: '/merch/longsleeve-hanger.jpg', alt: 'The long sleeve on a hanger, back print showing' },
-        { src: '/merch/longsleeve-back-2.jpg', alt: 'Back of the long sleeve, arms up' },
       ],
     },
     {
