@@ -180,7 +180,10 @@ function Layout() {
             {backendEnabled && <Link to={user ? '/account' : '/login'}>{user ? 'Account' : 'Log in'}</Link>}
             <Link to="/privacy">Privacy</Link>
             {whatsappLink() ? (
-              <span className="muted small">Need help? <a href={whatsappLink('Hi Gymnazzium 👋')} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a> or DM @wonderrrr on TikTok or Instagram</span>
+              <>
+                <a className="btn btn-sm btn-whatsapp" href={whatsappLink('Hi Gymnazzium 👋')} target="_blank" rel="noopener noreferrer">💬 Chat on WhatsApp</a>
+                <span className="muted small">or DM @wonderrrr on TikTok or Instagram</span>
+              </>
             ) : (
               <span className="muted small">Need help? DM @wonderrrr on TikTok or Instagram</span>
             )}

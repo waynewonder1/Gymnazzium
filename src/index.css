@@ -1812,3 +1812,17 @@ body[data-tour="/plan"] .tab-bar .tab[href="/plan"]{ color:var(--accent); backgr
 .whats-new .feedback-body{ text-align:center; align-items:center; }
 .whats-new-icon{ font-size:2.6rem; line-height:1; }
 .whats-new .form-actions{ justify-content:center; }
+
+/* WhatsApp chat button: WhatsApp green in both themes. */
+.btn.btn-whatsapp {
+  background: #25d366;
+  border-color: #25d366;
+  color: #062b14;
+  width: fit-content;
+}
+.btn.btn-whatsapp:hover,
+.btn.btn-whatsapp:focus-visible {
+  background: #1ebe5b;
+  border-color: #1ebe5b;
+  color: #062b14;
+}

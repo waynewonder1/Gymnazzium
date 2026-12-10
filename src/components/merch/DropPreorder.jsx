@@ -108,7 +108,7 @@ function DropPreorder() {
         <p>Your pre-order reference is <strong>{state.reserved}</strong>.</p>
         <p>We'll message you on WhatsApp at <strong>{form.phone}</strong> to confirm your order and how to pay by M-Pesa. Your piece is printed once it's paid.</p>
         {whatsappLink() && (
-          <a className="btn" href={whatsappLink(`Hi Gymnazzium! I reserved ${drop.name}, reference ${state.reserved}. How do I pay by M-Pesa?`)} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-whatsapp" href={whatsappLink(`Hi Gymnazzium! I reserved ${drop.name}, reference ${state.reserved}. How do I pay by M-Pesa?`)} target="_blank" rel="noopener noreferrer">
             Pay faster: message us on WhatsApp
           </a>
         )}
@@ -190,7 +190,10 @@ function DropPreorder() {
           <h3>{drop.name} is coming soon 🔥</h3>
           <p className="muted">Pre-orders open soon. Follow <strong>@wonderrrr</strong> on TikTok and Instagram to hear the moment they do.</p>
           {whatsappLink() && (
-            <p className="muted small">Questions about sizes or delivery? <a href={whatsappLink(`Hi Gymnazzium! I have a question about ${drop.name}.`)} target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></p>
+            <>
+              <p className="muted small">Questions about sizes or delivery?</p>
+              <a className="btn btn-sm btn-whatsapp" href={whatsappLink(`Hi Gymnazzium! I have a question about ${drop.name}.`)} target="_blank" rel="noopener noreferrer">💬 Chat with us on WhatsApp</a>
+            </>
           )}
         </div>
       ) : (
