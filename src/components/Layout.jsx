@@ -4,7 +4,7 @@ import { useCart } from '../context/cart';
 import { useMember } from '../context/member';
 import { checkReminder } from '../lib/reminders';
 import CartDrawer from './CartDrawer';
-import { drop, dropOpen, shopConfig } from '../data/shop';
+import { drop, dropOpen, shopConfig, whatsappLink } from '../data/shop';
 import InstallButton from './InstallButton';
 import { isStandalone } from '../lib/install';
 import RestBar from './RestBar';
@@ -179,7 +179,11 @@ function Layout() {
             <Link to="/shop">{shopConfig.storeOpen ? 'Shop' : 'Merch'}</Link>
             {backendEnabled && <Link to={user ? '/account' : '/login'}>{user ? 'Account' : 'Log in'}</Link>}
             <Link to="/privacy">Privacy</Link>
-            <span className="muted small">Need help? DM @wonderrrr on TikTok or Instagram</span>
+            {whatsappLink() ? (
+              <span className="muted small">Need help? <a href={whatsappLink('Hi Gymnazzium 👋')} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a> or DM @wonderrrr on TikTok or Instagram</span>
+            ) : (
+              <span className="muted small">Need help? DM @wonderrrr on TikTok or Instagram</span>
+            )}
           </div>
         </div>
         <p className="footer-note">This guide is general fitness information, not medical advice. Check with a doctor before starting a new training or diet programme.</p>

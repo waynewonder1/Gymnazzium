@@ -4,11 +4,17 @@
 // icon:           line icon shown when there's no photo (see components/ProductIcon.jsx)
 // sizes:          optional list; shows a size picker
 // recommendedFor: paths, goals or challenges this product suits — used for "Gear for your plan"
+// A wa.me chat link to the team, with an optional message already typed in.
+export function whatsappLink(text = '') {
+  if (!shopConfig.whatsappNumber) return null;
+  return `https://wa.me/${shopConfig.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+}
+
 export const shopConfig = {
   currency: 'KES',
   // Orders are sent to this WhatsApp number (international format, digits only, e.g. '254712345678').
   // Leave empty until you're ready to take orders.
-  whatsappNumber: '',
+  whatsappNumber: '254710203920',
   deliveryNote: 'Delivery within Nairobi in 1–2 days. Countrywide via courier.',
   // false = the full catalogue below (equipment, cart, "Gear for your plan") is hidden and the
   // site only shows the merch drop. Set to true to bring the full shop back.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMember } from '../../context/member';
-import { drop, dropOpen, formatPrice, ordersOpen, shopConfig } from '../../data/shop';
+import { drop, dropOpen, formatPrice, ordersOpen, shopConfig, whatsappLink } from '../../data/shop';
 import { backendEnabled, supabase } from '../../lib/supabase';
 import { contactError, findDropItem, makeReference, priceDropOrder, timeLeft } from '../../lib/orders';
 import MerchMockup from './MerchMockup';
@@ -107,6 +107,11 @@ function DropPreorder() {
         <h3>You're on the list! 🔥</h3>
         <p>Your pre-order reference is <strong>{state.reserved}</strong>.</p>
         <p>We'll message you on WhatsApp at <strong>{form.phone}</strong> to confirm your order and how to pay by M-Pesa. Your piece is printed once it's paid.</p>
+        {whatsappLink() && (
+          <a className="btn" href={whatsappLink(`Hi Gymnazzium! I reserved ${drop.name}, reference ${state.reserved}. How do I pay by M-Pesa?`)} target="_blank" rel="noopener noreferrer">
+            Pay faster: message us on WhatsApp
+          </a>
+        )}
         <p className="muted small">Total: {formatPrice(priced.total)} · {priced.lines.map((l) => `${l.qty} × ${l.name} (${l.size})`).join(', ')}</p>
       </div>
     );
@@ -184,6 +189,9 @@ function DropPreorder() {
         <div className="card flat drop-form drop-soon">
           <h3>{drop.name} is coming soon 🔥</h3>
           <p className="muted">Pre-orders open soon. Follow <strong>@wonderrrr</strong> on TikTok and Instagram to hear the moment they do.</p>
+          {whatsappLink() && (
+            <p className="muted small">Questions about sizes or delivery? <a href={whatsappLink(`Hi Gymnazzium! I have a question about ${drop.name}.`)} target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></p>
+          )}
         </div>
       ) : (
         <div className="card flat drop-form">
