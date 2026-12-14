@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import WorkoutTimer from '../WorkoutTimer';
 import LiftLog from './LiftLog';
 import RunLog from './RunLog';
@@ -7,8 +8,47 @@ import { isLoggable, lastLog } from '../../lib/lifts';
 
 const formatDate = (date) => date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
+// "Change workout": pick another session for this day only (push, pull, upper body…).
+function ChangeWorkout({ day, swaps, onSwap }) {
+  const [open, setOpen] = useState(false);
+  const pick = (key) => {
+    if (onSwap(key)) setOpen(false);
+  };
+  if (!open && day.swappedFrom) {
+    return (
+      <div className="home-swap on">
+        <span>🔄 <strong>Changed for today.</strong> Your plan had {day.swappedFrom}.</span>
+        <span className="swap-links">
+          <button type="button" className="link-btn" onClick={() => onSwap(null)}>Back to {day.swappedFrom}</button>
+          <button type="button" className="link-btn" onClick={() => setOpen(true)}>Pick another</button>
+        </span>
+      </div>
+    );
+  }
+  if (!open) {
+    return (
+      <button type="button" className="home-swap" onClick={() => setOpen(true)} aria-expanded="false">
+        🔄 Want to train something else today? <strong>Change workout</strong>
+      </button>
+    );
+  }
+  return (
+    <div className="home-swap change-workout on">
+      <span><strong>Train something else today:</strong></span>
+      <div className="chips" role="group" aria-label="Pick today's workout">
+        {swaps.map((s) => (
+          <button type="button" key={s.key} className={`chip${day.sessionKey === s.key ? ' active' : ''}`} aria-pressed={day.sessionKey === s.key} onClick={() => pick(s.key)}>
+            {s.label}
+          </button>
+        ))}
+      </div>
+      <button type="button" className="link-btn" onClick={() => setOpen(false)}>Keep this workout</button>
+    </div>
+  );
+}
+
 // relation: 'past' | 'today' | 'future'
-function DayCard({ day, relation, progress, onToggleCheck, onToggleDone, onToggleMission, onLog, onLogRun, onStartGuided, canGoHome, onToggleHome }) {
+function DayCard({ day, relation, progress, onToggleCheck, onToggleDone, onToggleMission, onLog, onLogRun, onStartGuided, canGoHome, onToggleHome, swaps, onSwap }) {
   const done = Boolean(progress.done[day.index]);
   const locked = relation === 'future';
   const missionDone = Boolean(progress.missions[day.index]);
@@ -49,6 +89,12 @@ function DayCard({ day, relation, progress, onToggleCheck, onToggleDone, onToggl
           {!done && <button type="button" className="link-btn" onClick={onToggleHome}>Back to the gym workout</button>}
         </div>
       )}
+      {day.swappedFrom && (done || locked) && (
+        <div className="home-swap on">
+          <span>🔄 <strong>Changed for this day.</strong> Your plan had {day.swappedFrom}.</span>
+        </div>
+      )}
+      {!locked && !done && swaps?.length > 0 && onSwap && <ChangeWorkout key={day.index} day={day} swaps={swaps} onSwap={onSwap} />}
       {canGoHome && onToggleHome && (
         <button type="button" className="home-swap" onClick={onToggleHome}>
           🏠 Can't make it to the gym? <strong>Do this workout at home</strong>

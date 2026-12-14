@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { products, shopConfig } from '../data/shop';
-import { addDays, getDay, homeVersion, parseDate, phaseInfo, streak, todayIndex, totalDays, usesRoutine } from '../lib/plan';
+import { addDays, dayFor, getDay, homeVersion, parseDate, phaseInfo, streak, swapOptions, todayIndex, totalDays, usesRoutine } from '../lib/plan';
 import DropTeaser from '../components/merch/DropTeaser';
 import { useMember } from '../context/member';
 import DayCard from '../components/plan/DayCard';
@@ -75,12 +75,10 @@ function PlanView({ profile }) {
     navigate(location.pathname, { replace: true, state: null }); // don't offer again on reload
     if (!guideSeen()) setGuideOpen(true);
   };
-  // A gym day the member switched to the home version ("Can't make it to the gym?").
-  const dayAt = (i) => {
-    const planned = getDay(profile, i);
-    return (progress.homeDays?.[i] && homeVersion(profile, planned)) || planned;
-  };
-  const day = dayAt(selected);
+  // The selected day as it will be trained: with a "Change workout" swap or the home version applied.
+  const day = dayFor(profile, progress, selected);
+  const plannedDay = getDay(profile, selected);
+  const swaps = swapOptions(profile, plannedDay);
   const canGoHome = !day.atHome && Boolean(homeVersion(profile, day));
 
   const commit = saveProgress;
@@ -96,6 +94,20 @@ function PlanView({ profile }) {
     else homeDays[selected] = true;
     const checks = Object.fromEntries(Object.entries(progress.checks).filter(([k]) => !k.startsWith(prefix)));
     commit({ ...progress, homeDays, checks });
+  };
+
+  // "Change workout": train another session on the selected day only (null = back to the plan).
+  // The exercise list changes, so that day's ticks are cleared (after asking, if any were ticked).
+  const swapWorkout = (key) => {
+    const prefix = `${selected}:`;
+    const ticked = Object.keys(progress.checks).some((k) => k.startsWith(prefix) && progress.checks[k]);
+    if (ticked && !window.confirm("Change this workout? The exercises you've ticked today will be unticked.")) return false;
+    const swapDays = { ...progress.swapDays };
+    if (key && key !== plannedDay.sessionKey) swapDays[selected] = key;
+    else delete swapDays[selected];
+    const checks = Object.fromEntries(Object.entries(progress.checks).filter(([k]) => !k.startsWith(prefix)));
+    commit({ ...progress, swapDays, checks });
+    return true;
   };
 
   const toggleCheck = (j) => {
@@ -170,7 +182,7 @@ function PlanView({ profile }) {
 
   const relationOf = (i) => (i < today ? 'past' : i === today ? 'today' : 'future');
   const statusOf = (i) => {
-    const d = dayAt(i);
+    const d = dayFor(profile, progress, i);
     const rel = relationOf(i);
     if (d.type === 'rest') return { type: 'rest', rel, title: d.title };
     return { type: 'train', rel, title: d.title, state: progress.done[i] ? 'done' : rel === 'past' ? 'missed' : 'todo' };
@@ -261,6 +273,8 @@ function PlanView({ profile }) {
           onStartGuided={() => setGuided(true)}
           canGoHome={canGoHome && !progress.done[selected]}
           onToggleHome={toggleHome}
+          swaps={progress.done[selected] ? [] : swaps}
+          onSwap={swapWorkout}
         />
         {guided && day.type === 'train' && (
           <GuidedWorkout key={selected} day={day} progress={progress} onStep={guidedStep} onFinish={finishWorkout} onClose={() => setGuided(false)} />

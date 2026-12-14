@@ -1831,3 +1831,9 @@ body[data-tour="/plan"] .tab-bar .tab[href="/plan"]{ color:var(--accent); backgr
 .share-preview.photo{ background:rgba(var(--ink),0.06); }
 .share-pick{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:28px 20px; text-align:center; }
 .share-pick p{ margin:0; color:var(--text-dim); }
+
+/* "Change workout" picker on the day card */
+.change-workout .chips{ margin:4px 0; }
+.change-workout .chip{ cursor:pointer; }
+.change-workout .link-btn{ align-self:flex-start; }
+.home-swap .swap-links{ display:flex; flex-wrap:wrap; gap:18px; }

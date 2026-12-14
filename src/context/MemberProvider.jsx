@@ -14,7 +14,7 @@ import {
 } from '../lib/storage';
 import { disablePush, renewStalePush } from '../lib/push';
 import { newBadges } from '../lib/challenges';
-import { getDay, toISO } from '../lib/plan';
+import { dayFor, getDay, toISO } from '../lib/plan';
 import { prFor } from '../lib/lifts';
 import { myCommunityProfile, publish, unpublish } from '../lib/social';
 import { deleteAllPhotos } from '../lib/photos';
@@ -241,7 +241,7 @@ function MemberProvider({ children }) {
       startDate: profile.startDate,
       dateOf: (index) => toISO(getDay(profile, index).date),
       describeDay: (index) => {
-        const day = getDay(profile, index);
+        const day = dayFor(profile, next, index);
         if (day.type !== 'train') return null;
         // A run day with a logged run is posted as the run instead.
         if (day.items.every((item) => item.id === 'run') && next.runs?.[index]) return null;

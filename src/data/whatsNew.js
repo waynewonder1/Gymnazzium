@@ -3,6 +3,15 @@
 // the next time they open the app. New members never see old news (the tour shows them around).
 export const UPDATES = [
   {
+    id: 'change-workout',
+    date: '2026-12-14',
+    icon: '🔄',
+    title: "New: change today's workout",
+    text: 'Not feeling the day your plan has? Tap "Change workout" under Start and pick Push, Pull, Legs, Upper body, Full body and more. Only that day changes.',
+    to: '/plan',
+    cta: 'Got it',
+  },
+  {
     id: 'photo-share',
     date: '2026-12-14',
     icon: '📸',

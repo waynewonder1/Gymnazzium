@@ -332,6 +332,11 @@ function gymDay(profile, index, base) {
       focus: 'Sleep 8 hours, drink 2–3 L of water, eat your protein. Recovery is when the muscle grows.',
     };
   }
+  return gymSession(profile, index, base, key);
+}
+
+// A gym training day for one split session (gymSplit key), dosed for the member's phase.
+function gymSession(profile, index, base, key) {
   const session = gymSplit[key];
   const heavy = index >= heavyFrom(profile);
   const items = session.groups.flatMap((group) =>
@@ -404,6 +409,44 @@ export function homeVersion(profile, day) {
   const { index, date, week, phase, mission, obstacle } = day;
   const home = bodyweightSession(profile, { index, date, week, phase, mission, obstacle }, session, day.sessionKey);
   return adapt(profile, { ...home, title: `${session.title} at home`, atHome: true, gymTitle: day.title });
+}
+
+// "Change workout": a training day swapped for another session, for that day only
+// (progress.swapDays[index] = key). Gym members get the gym sessions; every other path gets
+// no-equipment versions. Not for a member's own routine or run days.
+const SWAPS = [
+  { key: 'push', label: 'Push' },
+  { key: 'pull', label: 'Pull' },
+  { key: 'legs', label: 'Legs' },
+  { key: 'upper', label: 'Upper body' },
+  { key: 'lower', label: 'Lower body', gymOnly: true },
+  { key: 'glutesHams', label: 'Glutes' },
+  { key: 'fullA', label: 'Full body' },
+];
+
+export function swapOptions(profile, day) {
+  if (usesRoutine(profile) || day.type !== 'train' || day.atHome) return [];
+  if (day.sessionKey === 'run' || day.items.every((item) => item.id === 'run')) return [];
+  return SWAPS.filter((s) => isGym(profile) || !s.gymOnly);
+}
+
+export function swappedDay(profile, day, key) {
+  const option = swapOptions(profile, day).find((s) => s.key === key);
+  if (!option) return null;
+  const { index, date, week, phase, mission, obstacle } = day;
+  const base = { index, date, week, phase, mission, obstacle };
+  const swapped = isGym(profile) ? gymSession(profile, index, base, key) : bodyweightSession(profile, base, homeSwap[key], key);
+  return { ...withFocus(profile, adapt(profile, swapped)), swappedFrom: day.title };
+}
+
+// The day as the member will actually train it: their planned day, with today's swap and the
+// home version ("Can't make it to the gym?") applied.
+export function dayFor(profile, progress, index) {
+  const planned = getDay(profile, index);
+  const key = progress?.swapDays?.[index];
+  const day = (key && swappedDay(profile, planned, key)) || planned;
+  const home = progress?.homeDays?.[index] && homeVersion(profile, day);
+  return home ? { ...home, swappedFrom: day.swappedFrom } : day;
 }
 
 function restDay(profile, base) {
