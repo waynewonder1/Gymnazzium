@@ -1,6 +1,8 @@
 // Share images for workouts and runs, drawn in the browser (Canvas API), Strava "sticker" style.
 //   card:    1080 × 1920 story image, dark background, logo + stats
 //   sticker: 1080 × 1080 transparent PNG (logo + stats only) to place on your own photo
+//   photo:   1080 × 1920 JPEG of the member's own photo with the logo on top and stats along the bottom
+//            (drawn on the phone; the photo is never uploaded)
 import { formatPace, formatTime } from './runs.js';
 
 const LOGO = '/brand/gymnazzium-metal.png';
@@ -40,9 +42,86 @@ function fit(ctx, text, maxWidth, size, font) {
   return s + 4;
 }
 
-export async function makeShareImage({ kind, data, style = 'card' }) {
+// Draws an image so it fills the box, cropping the overflow (CSS object-fit: cover).
+function drawCover(ctx, img, w, h, focusY = 0.4) {
+  const scale = Math.max(w / img.width, h / img.height);
+  const dw = img.width * scale;
+  const dh = img.height * scale;
+  ctx.drawImage(img, (w - dw) / 2, (h - dh) * focusY, dw, dh);
+}
+
+async function makePhotoImage({ kind, data, photo, logo }) {
+  const W = 1080;
+  const H = 1920;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const { headline, sub, stats } = shareStats(kind, data);
+
+  ctx.fillStyle = '#050506';
+  ctx.fillRect(0, 0, W, H);
+  drawCover(ctx, photo, W, H);
+  // Dark fades at the top (logo) and bottom (stats) keep the text readable on any photo.
+  const top = ctx.createLinearGradient(0, 0, 0, 420);
+  top.addColorStop(0, 'rgba(5,5,6,0.6)');
+  top.addColorStop(1, 'rgba(5,5,6,0)');
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, W, 420);
+  const bottom = ctx.createLinearGradient(0, H - 900, 0, H);
+  bottom.addColorStop(0, 'rgba(5,5,6,0)');
+  bottom.addColorStop(0.45, 'rgba(5,5,6,0.62)');
+  bottom.addColorStop(1, 'rgba(5,5,6,0.92)');
+  ctx.fillStyle = bottom;
+  ctx.fillRect(0, H - 900, W, 900);
+
+  ctx.shadowColor = 'rgba(0,0,0,0.6)';
+  ctx.shadowBlur = 16;
+  const logoW = 520;
+  const logoH = (logo.height / logo.width) * logoW;
+  ctx.drawImage(logo, (W - logoW) / 2, 90, logoW, logoH);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  const size = fit(ctx, headline, W - 120, kind === 'run' ? 200 : 130, 'Anton, sans-serif');
+  // Laid out upwards from the bottom edge: stats, headline, label.
+  let y = H - 150 - 116 - 36;
+  const statsY = y - 60;
+  const headY = statsY - 50 - size * 1.15;
+  const subY = headY - 76;
+
+  ctx.fillStyle = RED;
+  ctx.font = '600 40px "Work Sans", sans-serif';
+  ctx.letterSpacing = '8px';
+  ctx.fillText(sub, W / 2, subY);
+  ctx.letterSpacing = '0px';
+
+  ctx.fillStyle = TEXT;
+  ctx.font = `${size}px Anton, sans-serif`;
+  ctx.fillText(headline, W / 2, headY);
+
+  const colW = (W - 120) / stats.length;
+  stats.forEach(([value, label], i) => {
+    const x = 60 + colW * i + colW / 2;
+    ctx.fillStyle = TEXT;
+    ctx.font = '96px Anton, sans-serif';
+    ctx.fillText(value, x, statsY);
+    ctx.fillStyle = '#C9CFCB';
+    ctx.font = '600 30px "Work Sans", sans-serif';
+    ctx.fillText(label, x, statsY + 116);
+  });
+  y = H - 70;
+  ctx.fillStyle = DIM;
+  ctx.font = '600 26px "Work Sans", sans-serif';
+  ctx.fillText('gymnazzium.vercel.app', W / 2, y - 26);
+
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+}
+
+export async function makeShareImage({ kind, data, style = 'card', photo = null }) {
   await Promise.all([document.fonts.load('100px Anton'), document.fonts.load('600 40px "Work Sans"')]).catch(() => {});
   const logo = await loadImage(LOGO);
+  if (style === 'photo') return photo ? makePhotoImage({ kind, data, photo, logo }) : null;
   const sticker = style === 'sticker';
   const W = 1080;
   const H = sticker ? 1080 : 1920;

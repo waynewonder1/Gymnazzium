@@ -8,6 +8,28 @@ function ShareSheet({ kind, data, onClose }) {
   const [style, setStyle] = useState('card');
   const [image, setImage] = useState(null); // { blob, url }
   const [message, setMessage] = useState('');
+  // "On my photo": the picked photo is only drawn here on the phone, never uploaded.
+  const [photo, setPhoto] = useState(null); // loaded <img>
+  const picker = useRef(null);
+
+  const pickPhoto = (e) => {
+    const picked = e.target.files?.[0];
+    e.target.value = '';
+    if (!picked) return;
+    setMessage('');
+    const url = URL.createObjectURL(picked);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      setImage(null);
+      setPhoto(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      setMessage("Couldn't open that photo. Try another one.");
+    };
+    img.src = url;
+  };
 
   useEffect(() => {
     dialog.current?.showModal();
@@ -16,8 +38,9 @@ function ShareSheet({ kind, data, onClose }) {
   useEffect(() => {
     let cancelled = false;
     let url = null;
-    makeShareImage({ kind, data, style }).then((blob) => {
-      if (cancelled || !blob) return;
+    makeShareImage({ kind, data, style, photo }).then((blob) => {
+      if (cancelled) return;
+      if (!blob) return setImage(null);
       url = URL.createObjectURL(blob);
       setImage({ blob, url });
     });
@@ -25,10 +48,10 @@ function ShareSheet({ kind, data, onClose }) {
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [kind, data, style]);
+  }, [kind, data, style, photo]);
 
-  const fileName = `gymnazzium-${kind}-${style}.png`;
-  const file = image ? new File([image.blob], fileName, { type: 'image/png' }) : null;
+  const fileName = `gymnazzium-${kind}-${style}.${style === 'photo' ? 'jpg' : 'png'}`;
+  const file = image ? new File([image.blob], fileName, { type: image.blob.type }) : null;
   const canShareFile = Boolean(file && navigator.canShare?.({ files: [file] }));
 
   const share = async () => {
@@ -55,14 +78,27 @@ function ShareSheet({ kind, data, onClose }) {
         <div className="chips" role="group" aria-label="Image style">
           <button type="button" className={`chip${style === 'card' ? ' active' : ''}`} aria-pressed={style === 'card'} onClick={() => setStyle('card')}>Story card</button>
           <button type="button" className={`chip${style === 'sticker' ? ' active' : ''}`} aria-pressed={style === 'sticker'} onClick={() => setStyle('sticker')}>Sticker (see-through)</button>
+          <button type="button" className={`chip${style === 'photo' ? ' active' : ''}`} aria-pressed={style === 'photo'} onClick={() => setStyle('photo')}>📷 On my photo</button>
         </div>
+        <input ref={picker} type="file" accept="image/*" hidden onChange={pickPhoto} />
         <div className={`share-preview ${style}`}>
-          {image ? <img src={image.url} alt={`Your ${kind} ${style}`} /> : <p className="muted small">Making your image…</p>}
+          {style === 'photo' && !photo ? (
+            <div className="share-pick">
+              <p>Snap a gym selfie or pick one from your gallery. We'll put your stats on it.</p>
+              <button type="button" className="btn" onClick={() => picker.current?.click()}>📷 Take or pick a photo</button>
+            </div>
+          ) : image ? (
+            <img src={image.url} alt={`Your ${kind} ${style === 'photo' ? 'on your photo' : style}`} />
+          ) : (
+            <p className="muted small">Making your image…</p>
+          )}
         </div>
         <p className="muted small">
-          {style === 'sticker'
-            ? 'Add it on top of your own photo: in Instagram stories, use the sticker or photo button to place it.'
-            : 'Post it straight to your story or WhatsApp status.'}
+          {style === 'photo'
+            ? <>Your photo stays on your phone, it's never uploaded.{photo && <> <button type="button" className="link-btn" onClick={() => picker.current?.click()}>Change photo</button></>}</>
+            : style === 'sticker'
+              ? 'Add it on top of your own photo: in Instagram stories, use the sticker or photo button to place it.'
+              : 'Post it straight to your story or WhatsApp status.'}
         </p>
         <div className="form-actions">
           {canShareFile && <button type="button" className="btn" onClick={share}>Share…</button>}

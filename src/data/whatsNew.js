@@ -3,6 +3,15 @@
 // the next time they open the app. New members never see old news (the tour shows them around).
 export const UPDATES = [
   {
+    id: 'photo-share',
+    date: '2026-12-14',
+    icon: '📸',
+    title: 'New: post your workout on your own photo',
+    text: "After a workout, tap \"Share this workout\", then \"On my photo\". Snap a gym selfie and we'll put your stats on it, ready for your story or WhatsApp status.",
+    to: '/plan',
+    cta: 'Got it',
+  },
+  {
     id: 'progress-tab',
     date: '2026-12-08',
     icon: '📈',
