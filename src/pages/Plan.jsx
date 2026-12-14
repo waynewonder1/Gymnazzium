@@ -90,8 +90,7 @@ function PlanView({ profile }) {
     const ticked = Object.keys(progress.checks).some((k) => k.startsWith(prefix) && progress.checks[k]);
     if (ticked && !window.confirm("Switch this workout? The exercises you've ticked today will be unticked.")) return;
     const homeDays = { ...progress.homeDays };
-    if (homeDays[selected]) delete homeDays[selected];
-    else homeDays[selected] = true;
+    homeDays[selected] = !homeDays[selected]; // false, not deleted, so the account's copy can't bring it back
     const checks = Object.fromEntries(Object.entries(progress.checks).filter(([k]) => !k.startsWith(prefix)));
     commit({ ...progress, homeDays, checks });
   };
@@ -103,8 +102,8 @@ function PlanView({ profile }) {
     const ticked = Object.keys(progress.checks).some((k) => k.startsWith(prefix) && progress.checks[k]);
     if (ticked && !window.confirm("Change this workout? The exercises you've ticked today will be unticked.")) return false;
     const swapDays = { ...progress.swapDays };
-    if (key && key !== plannedDay.sessionKey) swapDays[selected] = key;
-    else delete swapDays[selected];
+    // null (not deleted) for "back to the plan", so merging with the account's copy can't bring the swap back.
+    swapDays[selected] = key && key !== plannedDay.sessionKey ? key : null;
     const checks = Object.fromEntries(Object.entries(progress.checks).filter(([k]) => !k.startsWith(prefix)));
     commit({ ...progress, swapDays, checks });
     return true;

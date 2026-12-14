@@ -5,7 +5,8 @@
 //            (drawn on the phone; the photo is never uploaded)
 import { formatPace, formatTime } from './runs.js';
 
-const LOGO = '/brand/gymnazzium-metal.png';
+// The .webp logo is saved on the phone by the service worker, so posts also work offline.
+const LOGOS = ['/brand/gymnazzium-metal.webp', '/brand/gymnazzium-metal.png'];
 const RED = '#F21F33';
 const TEXT = '#ECEFEC';
 const DIM = '#9AA39F';
@@ -17,6 +18,28 @@ const loadImage = (src) =>
     img.onerror = reject;
     img.src = src;
   });
+
+// The logo as an image; if no copy can be loaded, a text wordmark drawn on a canvas instead,
+// so a post can always be made.
+async function loadLogo() {
+  for (const src of LOGOS) {
+    try {
+      return await loadImage(src);
+    } catch {
+      // try the next one
+    }
+  }
+  const c = document.createElement('canvas');
+  c.width = 1000;
+  c.height = 200;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = TEXT;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '150px Anton, Impact, sans-serif';
+  ctx.fillText('GYMNAZZIUM', 500, 105, 980);
+  return c;
+}
 
 // The lines of big text and small labels for a post.
 export function shareStats(kind, data) {
@@ -120,7 +143,7 @@ async function makePhotoImage({ kind, data, photo, logo }) {
 
 export async function makeShareImage({ kind, data, style = 'card', photo = null }) {
   await Promise.all([document.fonts.load('100px Anton'), document.fonts.load('600 40px "Work Sans"')]).catch(() => {});
-  const logo = await loadImage(LOGO);
+  const logo = await loadLogo();
   if (style === 'photo') return photo ? makePhotoImage({ kind, data, photo, logo }) : null;
   const sticker = style === 'sticker';
   const W = 1080;

@@ -40,8 +40,9 @@ export const savePending = (pending) => write(PENDING_KEY, pending);
 // Combines the account's progress with this device's. Every tick and logged set from
 // both is kept; where both have the same entry, this device's version wins.
 export function mergeProgress(remote, local) {
-  const merged = { ...emptyProgress };
-  for (const field of ['done', 'checks', 'missions', 'badges', 'runs', 'weights']) merged[field] = { ...remote?.[field], ...local?.[field] };
+  // Start from both copies so no field is dropped (e.g. swapDays, homeDays), then merge field by field.
+  const merged = { ...emptyProgress, ...remote, ...local };
+  for (const field of ['done', 'checks', 'missions', 'badges', 'runs', 'weights', 'swapDays', 'homeDays']) merged[field] = { ...remote?.[field], ...local?.[field] };
   merged.lifts = { ...remote?.lifts };
   for (const [id, days] of Object.entries(local?.lifts ?? {})) merged.lifts[id] = { ...merged.lifts[id], ...days };
   // Date of the latest progress photo (for the monthly photo reminder): the newer one wins.

@@ -69,3 +69,10 @@ describe('"Change workout" for one day', () => {
     assert.deepEqual(swapOptions(routine, { type: 'train', sessionKey: 'x', items: [{ id: 'squat' }] }), []);
   });
 });
+
+test('syncing with the account keeps changed workouts and "back to plan"', async () => {
+  const { mergeProgress } = await import('../src/lib/storage.js');
+  const merged = mergeProgress({ swapDays: { 3: 'push', 5: 'legs' }, homeDays: { 2: true } }, { swapDays: { 4: 'upper', 5: null }, homeDays: { 2: false } });
+  assert.deepEqual(merged.swapDays, { 3: 'push', 4: 'upper', 5: null });
+  assert.equal(merged.homeDays[2], false);
+});
