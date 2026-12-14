@@ -1837,3 +1837,49 @@ body[data-tour="/plan"] .tab-bar .tab[href="/plan"]{ color:var(--accent); backgr
 .change-workout .chip{ cursor:pointer; }
 .change-workout .link-btn{ align-self:flex-start; }
 .home-swap .swap-links{ display:flex; flex-wrap:wrap; gap:18px; }
+
+/* ---------- EXERCISE LIBRARY: picture grid ---------- */
+.body-map{ display:block; width:100%; height:100%; }
+.bm-body{ fill:rgba(var(--ink),0.1); stroke:none; }
+.bm-body .bm-limb{ fill:none; stroke:rgba(var(--ink),0.1); stroke-width:9; stroke-linecap:round; stroke-linejoin:round; }
+.bm-body .bm-limb.leg{ stroke-width:13; }
+.bm-part{ fill:rgba(var(--ink),0.13); }
+.bm-part.on{ fill:var(--accent); }
+.bm-part.on2{ fill:rgba(var(--accent-rgb),0.45); }
+.bm-heart{ fill:var(--accent); }
+.body-map.all .bm-part{ fill:rgba(var(--ink),0.3); }
+
+.library-switches{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.timer-chip{ cursor:pointer; }
+@media(min-width:981px){ .timer-chip{ display:none; } }
+.library.no-timer{ grid-template-columns:1fr; }
+
+/* Muscle filter: one swipeable row of little body figures. */
+.muscle-row{ display:flex; gap:8px; overflow-x:auto; margin:0 -16px 22px; padding:4px 16px 8px; scroll-padding-left:16px; scrollbar-width:none; scroll-snap-type:x proximity; }
+.muscle-row::-webkit-scrollbar{ display:none; }
+.muscle-pick{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px; width:68px; padding:8px 4px 6px; font:inherit; font-size:0.72rem; font-weight:600; color:var(--text-dim); background:var(--bg-raise); border:1px solid rgba(var(--ink),0.12); border-radius:12px; cursor:pointer; scroll-snap-align:start; }
+.muscle-pick .body-map{ width:30px; height:58px; }
+.muscle-pick:hover{ border-color:rgba(var(--ink),0.3); }
+.muscle-pick.active{ color:var(--text); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+
+/* Two pictures a row on phones, more on bigger screens. */
+.ex-tiles{ display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; margin-bottom:14px; }
+@media(max-width:600px){ .ex-tiles{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; } }
+.ex-tile{ display:flex; flex-direction:column; gap:2px; padding:0 0 10px; text-align:left; font:inherit; color:var(--text); background:var(--bg-raise); border:1px solid rgba(var(--ink),0.1); border-radius:12px; overflow:hidden; cursor:pointer; }
+.ex-tile:hover{ border-color:rgba(var(--ink),0.3); }
+.ex-tile:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.ex-tile-pic{ position:relative; display:block; aspect-ratio:1; margin-bottom:8px; padding:12px 10px; background:rgba(var(--ink),0.05); }
+.ex-tile-pic.photo{ padding:0; background:#000; }
+.ex-tile-pic img{ display:block; width:100%; height:100%; object-fit:cover; }
+.ex-tile-badge{ position:absolute; left:8px; bottom:8px; padding:2px 7px; font-size:0.68rem; font-weight:700; color:#fff; background:rgba(5,5,6,0.7); border-radius:999px; }
+.ex-tile-name{ padding:0 10px; font-weight:700; font-size:0.9rem; line-height:1.25; }
+.ex-tile-sub{ padding:0 10px; font-size:0.76rem; color:var(--text-dim); }
+
+/* One exercise, opened from the grid. */
+.ex-sheet{ width:min(460px, calc(100% - 24px)); max-height:calc(100% - 32px); padding:20px; color:var(--text); background:var(--bg-raise); border:1px solid rgba(var(--ink),0.15); border-radius:14px; overflow-y:auto; }
+.ex-sheet::backdrop{ background:rgba(0,0,0,0.7); }
+.ex-sheet-close{ position:absolute; top:10px; right:10px; z-index:2; background:var(--bg-raise); }
+.ex-sheet-map{ height:200px; margin:6px 0 14px; }
+.ex-sheet .exercise.ex-card{ padding:0; border:none; box-shadow:none; background:none; }
+.ex-sheet .ex-media{ margin-top:-20px; }
+.ex-sheet .ex-media-frame{ border-radius:14px 14px 0 0; }
